@@ -1,0 +1,248 @@
+{
+  ".claude/launch.json": {
+    "mtime": 1794834648.0,
+    "seen": 1794835226.8289232,
+    "ast_hash": "96e77c5e0cab5a1b469582a242d30ad8",
+    "semantic_hash": "96e77c5e0cab5a1b469582a242d30ad8"
+  },
+  ".prettierrc.json": {
+    "mtime": 1794833946.0,
+    "seen": 1794835226.8289294,
+    "ast_hash": "038a40a029985564d5fbfdbf7b86c1f7",
+    "semantic_hash": "038a40a029985564d5fbfdbf7b86c1f7"
+  },
+  "apps/api/jest.config.cjs": {
+    "mtime": 1794834538.0,
+    "seen": 1794835226.8289325,
+    "ast_hash": "0eb020e44b0ed0d5d81b26050fd83699",
+    "semantic_hash": "0eb020e44b0ed0d5d81b26050fd83699"
+  },
+  "apps/api/nest-cli.json": {
+    "mtime": 1794834160.0,
+    "seen": 1794835226.8289347,
+    "ast_hash": "b6c9c4b64b7092bea720263a47b574cf",
+    "semantic_hash": "b6c9c4b64b7092bea720263a47b574cf"
+  },
+  "apps/api/package.json": {
+    "mtime": 1794834534.0,
+    "seen": 1794835226.828936,
+    "ast_hash": "bbe410b593ee148e65b288901d702f63",
+    "semantic_hash": "bbe410b593ee148e65b288901d702f63"
+  },
+  "apps/api/src/app.module.ts": {
+    "mtime": 1794834534.0,
+    "seen": 1794835226.8289378,
+    "ast_hash": "627b4a6779ff2f2556e227985dc5142f",
+    "semantic_hash": "627b4a6779ff2f2556e227985dc5142f"
+  },
+  "apps/api/src/health/health.controller.spec.ts": {
+    "mtime": 1794834534.0,
+    "seen": 1794835226.8289394,
+    "ast_hash": "33d1f650b0235bbca421fdf975600e02",
+    "semantic_hash": "33d1f650b0235bbca421fdf975600e02"
+  },
+  "apps/api/src/health/health.controller.ts": {
+    "mtime": 1794834160.0,
+    "seen": 1794835226.828941,
+    "ast_hash": "25aca8a60aefe476b81ced29b604e2f8",
+    "semantic_hash": "25aca8a60aefe476b81ced29b604e2f8"
+  },
+  "apps/api/src/main.ts": {
+    "mtime": 1794834534.0,
+    "seen": 1794835226.8289425,
+    "ast_hash": "017d2012df0f6b5af24375b3e4e7f676",
+    "semantic_hash": "017d2012df0f6b5af24375b3e4e7f676"
+  },
+  "apps/api/tsconfig.build.json": {
+    "mtime": 1794834160.0,
+    "seen": 1794835226.828944,
+    "ast_hash": "fa645fc0f80332e1378fc22ad3323b44",
+    "semantic_hash": "fa645fc0f80332e1378fc22ad3323b44"
+  },
+  "apps/api/tsconfig.json": {
+    "mtime": 1794834534.0,
+    "seen": 1794835226.8289454,
+    "ast_hash": "db586ec08919f58b67712e55cc11f30f",
+    "semantic_hash": "db586ec08919f58b67712e55cc11f30f"
+  },
+  "apps/web/package.json": {
+    "mtime": 1794834160.0,
+    "seen": 1794835226.8289468,
+    "ast_hash": "6bf6a396389201fccedfeed2167b2b05",
+    "semantic_hash": "6bf6a396389201fccedfeed2167b2b05"
+  },
+  "apps/web/src/App.test.tsx": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289485,
+    "ast_hash": "af41b1c30eb0b0fe5e0c157ab70e4230",
+    "semantic_hash": "af41b1c30eb0b0fe5e0c157ab70e4230"
+  },
+  "apps/web/src/App.tsx": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289497,
+    "ast_hash": "12183efe66859fb5131922003bc534b8",
+    "semantic_hash": "12183efe66859fb5131922003bc534b8"
+  },
+  "apps/web/src/main.tsx": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289511,
+    "ast_hash": "b8440ee6ce6af3cc3b942bfcfd5f52be",
+    "semantic_hash": "b8440ee6ce6af3cc3b942bfcfd5f52be"
+  },
+  "apps/web/src/test-setup.ts": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289523,
+    "ast_hash": "b6047cb48430aab17d0c9a3cec1e4bb5",
+    "semantic_hash": "b6047cb48430aab17d0c9a3cec1e4bb5"
+  },
+  "apps/web/src/vite-env.d.ts": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289535,
+    "ast_hash": "0352474ba2918efe13895edbc3780d94",
+    "semantic_hash": "0352474ba2918efe13895edbc3780d94"
+  },
+  "apps/web/tsconfig.json": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.828955,
+    "ast_hash": "a78d4f5392d67b101c93c80ba91b91c8",
+    "semantic_hash": "a78d4f5392d67b101c93c80ba91b91c8"
+  },
+  "apps/web/vite.config.ts": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289564,
+    "ast_hash": "3a7b8f5392402fe02f1a2dd92bd7af80",
+    "semantic_hash": "3a7b8f5392402fe02f1a2dd92bd7af80"
+  },
+  "e2e/package.json": {
+    "mtime": 1794834078.0,
+    "seen": 1794835226.8289578,
+    "ast_hash": "6abba61470a4b3935e94860cf224c347",
+    "semantic_hash": "6abba61470a4b3935e94860cf224c347"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1794834332.0,
+    "seen": 1794835226.8289592,
+    "ast_hash": "d1f9bb2f840ce32b5cf0d1505726b491",
+    "semantic_hash": "d1f9bb2f840ce32b5cf0d1505726b491"
+  },
+  "package.json": {
+    "mtime": 1794834468.0,
+    "seen": 1794835226.8289604,
+    "ast_hash": "b51fb93df50d5a5fc09cf9ede66eb4a0",
+    "semantic_hash": "b51fb93df50d5a5fc09cf9ede66eb4a0"
+  },
+  "packages/shared/package.json": {
+    "mtime": 1794834450.0,
+    "seen": 1794835226.8289626,
+    "ast_hash": "4faebdc80de81777406f9ec32d6721dd",
+    "semantic_hash": "4faebdc80de81777406f9ec32d6721dd"
+  },
+  "packages/shared/scripts/clean.mjs": {
+    "mtime": 1794834012.0,
+    "seen": 1794835226.8289638,
+    "ast_hash": "3180c829d17625e5b4a444ecca515838",
+    "semantic_hash": "3180c829d17625e5b4a444ecca515838"
+  },
+  "packages/shared/scripts/sync-copy.mjs": {
+    "mtime": 1794834610.0,
+    "seen": 1794835226.8289652,
+    "ast_hash": "fc49793a21b588c0a4220d49a5be9bb0",
+    "semantic_hash": "fc49793a21b588c0a4220d49a5be9bb0"
+  },
+  "packages/shared/scripts/write-markers.mjs": {
+    "mtime": 1794834012.0,
+    "seen": 1794835226.8289666,
+    "ast_hash": "89ed386470bb9e41dd6831f4dc30fc42",
+    "semantic_hash": "89ed386470bb9e41dd6831f4dc30fc42"
+  },
+  "packages/shared/src/constants.test.ts": {
+    "mtime": 1794834576.0,
+    "seen": 1794835226.8289683,
+    "ast_hash": "2b67c1f33e02024c39b14bfc46fef967",
+    "semantic_hash": "2b67c1f33e02024c39b14bfc46fef967"
+  },
+  "packages/shared/src/constants.ts": {
+    "mtime": 1794834012.0,
+    "seen": 1794835226.8289695,
+    "ast_hash": "ddd4f98158a41a026be0982b9942bdcd",
+    "semantic_hash": "ddd4f98158a41a026be0982b9942bdcd"
+  },
+  "packages/shared/src/index.ts": {
+    "mtime": 1794834576.0,
+    "seen": 1794835226.8289707,
+    "ast_hash": "e30ba3a995b86ca99b8aecb6a3ac00af",
+    "semantic_hash": "e30ba3a995b86ca99b8aecb6a3ac00af"
+  },
+  "packages/shared/tsconfig.cjs.json": {
+    "mtime": 1794834506.0,
+    "seen": 1794835226.828972,
+    "ast_hash": "ae980e1d0189ad1d0f38232bf4233e75",
+    "semantic_hash": "ae980e1d0189ad1d0f38232bf4233e75"
+  },
+  "packages/shared/tsconfig.esm.json": {
+    "mtime": 1794834506.0,
+    "seen": 1794835226.8289735,
+    "ast_hash": "807147cb8a4876b2db4f000a11ded059",
+    "semantic_hash": "807147cb8a4876b2db4f000a11ded059"
+  },
+  "packages/shared/tsconfig.json": {
+    "mtime": 1794834496.0,
+    "seen": 1794835226.828975,
+    "ast_hash": "73d15a446a846df55e1e067d81ada57f",
+    "semantic_hash": "73d15a446a846df55e1e067d81ada57f"
+  },
+  "scripts/exfat-symlink-shim.cjs": {
+    "mtime": 1794834064.0,
+    "seen": 1794835226.8289764,
+    "ast_hash": "1a61cead9ae437e9fe95e0d937591519",
+    "semantic_hash": "1a61cead9ae437e9fe95e0d937591519"
+  },
+  "scripts/install-exfat.mjs": {
+    "mtime": 1794834352.0,
+    "seen": 1794835226.8289776,
+    "ast_hash": "cb392e71ca792a5eb06645ca7f5a7d78",
+    "semantic_hash": "cb392e71ca792a5eb06645ca7f5a7d78"
+  },
+  "tsconfig.base.json": {
+    "mtime": 1794833946.0,
+    "seen": 1794835226.8289793,
+    "ast_hash": "ebfabb7b35d04f2f251e3dddef3ebffe",
+    "semantic_hash": "ebfabb7b35d04f2f251e3dddef3ebffe"
+  },
+  "CLAUDE.md": {
+    "mtime": 1794834728.0,
+    "seen": 1794835226.8289804,
+    "ast_hash": "797acaf16cab4b16629660fb74deddb9",
+    "semantic_hash": "797acaf16cab4b16629660fb74deddb9"
+  },
+  "README.md": {
+    "mtime": 1794834728.0,
+    "seen": 1794835226.828982,
+    "ast_hash": "51ff46d1ef29973d93f518b35e1e3940",
+    "semantic_hash": "51ff46d1ef29973d93f518b35e1e3940"
+  },
+  "apps/web/index.html": {
+    "mtime": 1794834172.0,
+    "seen": 1794835226.8289833,
+    "ast_hash": "1fbd1c4b66628082df6f04225327791f",
+    "semantic_hash": "1fbd1c4b66628082df6f04225327791f"
+  },
+  "docs/PLAN.md": {
+    "mtime": 1794835038.0,
+    "seen": 1794835226.8289847,
+    "ast_hash": "53f989e4e227b1f8fa8c0e819eec7395",
+    "semantic_hash": "53f989e4e227b1f8fa8c0e819eec7395"
+  },
+  "docs/srs/SRS_GameRadar_v0.04.txt": {
+    "mtime": 1794833920.0,
+    "seen": 1794835226.8289862,
+    "ast_hash": "661c55fcf6720e0f976ea67140fd47c6",
+    "semantic_hash": "661c55fcf6720e0f976ea67140fd47c6"
+  },
+  "e2e/README.md": {
+    "mtime": 1794834078.0,
+    "seen": 1794835226.8289874,
+    "ast_hash": "ebe8fb9066c1ab4565f8a3009effd7e6",
+    "semantic_hash": "ebe8fb9066c1ab4565f8a3009effd7e6"
+  }
+}

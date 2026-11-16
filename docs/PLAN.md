@@ -52,10 +52,10 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 
 | Nr. | Task | Modell | Status |
 |---|---|---|---|
-| 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | offen |
-| 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | offen |
+| 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | erledigt (d887441) |
+| 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | erledigt (alles läuft) |
 | 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | offen |
-| 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | offen |
+| 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | erledigt |
 | 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | offen |
 | 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | offen |
 | 1.3 | Schema, Migrationen, Seed | sonnet | offen (braucht Docker) |
@@ -94,3 +94,17 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 
 | Task | Modell | Ergebnis der Prüfung |
 |---|---|---|
+| 0.1 | sonnet | Lint, Typecheck, Build, Tests (3 Suiten) vom Manager selbst ausgeführt: grün. Commit d887441. |
+| 0.2 | haiku | Manager hat alle vier Probeskripte selbst erneut ausgeführt: argon2, sharp, bcryptjs, Playwright mit Edge laufen. Entscheidung: Argon2, sharp, Edge-Kanal. |
+| 0.4 | haiku (2 Agents) | Eintrag in `G:\Claude\CLAUDE.md` per Grep geprüft. Graph: 353 Knoten, 417 Kanten, Testabfrage vom Manager ausgeführt. |
+
+## 5. Befunde aus der Umsetzung (für alle Subagents verbindlich)
+
+- **graphify:** `graphify.exe` wird blockiert. Abfrage im Projektordner mit `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Vor dem Lesen vieler Dateien zuerst den Graph fragen.
+- **Playwright:** nur `chromium.launch({ channel: 'msedge' })`, keine Browser herunterladen.
+
+- **Laufwerk G: ist exFAT** (keine Symlinks/Junctions). Installation nur mit `npm run install:exfat`. Weitere Pakete: `NODE_OPTIONS="--require G:/Claude/Projekte/GameRadar/scripts/exfat-symlink-shim.cjs" npm i <paket> -w <workspace>`. Nach Änderungen an `packages/shared` zuerst `npm run build:shared`, sonst sehen Web und API den alten Stand.
+- **NestJS 12 ist ESM-only.** `apps/api` ist `"type": "module"`, `module: NodeNext`, relative Importe mit `.js`-Endung. Jest läuft im ESM-Modus.
+- **TypeScript ~6.0** (Vorgabe von `@nestjs/cli` 12).
+- **Git:** Wegen exFAT meldet git „dubious ownership“. Befehle als `git -c safe.directory=G:/Claude/Projekte/GameRadar ...` ausführen. Globale Git-Konfiguration nicht ändern.
+- **Smart App Control** kann unsignierte `.exe`/`.dll` blockieren. Nie umgehen, sondern melden.
