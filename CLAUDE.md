@@ -66,4 +66,10 @@ Auf NTFS/Linux genügt `npm install`.
 
 ## graphify
 
-Der Wissensgraph liegt (sobald erzeugt, Task 0.4) in `graphify-out/` und ist versioniert. Bei Codebase-Fragen zuerst dort nachsehen.
+Der Wissensgraph liegt in `graphify-out/` (versioniert). Bei Codebase-Fragen zuerst dort nachsehen. Ohne LLM und ohne API-Key.
+
+- `graphify.exe` wird von Windows blockiert (nicht umgehen). Immer das venv-Python verwenden: `G:\Claude\Tools\graphify-venv\Scripts\python.exe`.
+- Abfrage (im Projektordner): `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Weiter: `... -m graphify path "A" "B"` bzw. `... -m graphify explain "X"`.
+- Update nach jeder Phase oder größeren Änderung (ein Aufruf): `G:\Claude\Tools\graphify-venv\Scripts\python.exe scripts\graphify\update_graph.py`
+  Erkennt geänderte und gelöschte Dateien (Manifest), extrahiert Code per AST, Docker-, Compose- und Workflow-Dateien sowie Markdown strukturell, baut die Cluster neu und schreibt `GRAPH_REPORT.md` und `graph.html`. Ein zweiter Lauf ohne Änderungen ändert die Knotenzahl nicht.
+- Grenze: Dokumente mit LLM-Konzeptknoten (aktuell `CLAUDE.md`, `README.md`, `docs/PLAN.md`) werden nicht neu extrahiert; das Skript meldet sie als `STALE`. Eine semantische Aktualisierung braucht `GEMINI_API_KEY` über den graphify-Skill. Nicht aufgenommen: `node_modules`, `dist`, `coverage`, `.git`, `package-lock.json`, `graphify-out`, `data`.

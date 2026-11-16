@@ -117,6 +117,7 @@ Offene Folgepunkte aus 0.3: `trust proxy`, `helmet`, `cookie-parser`, Cookie `se
 
 - **Ranking im Backend:** Pflichten stehen in `docs/ranking-logik.md` („Pflichten des Backends“). Nie eigene Level-/ELO-Rechnung schreiben, immer `@gameradar/shared` (`determineRatingEligibility`, `applyLevelVerdict`, `rateEloGame`).
 
+- **graphify-Update (nach jeder Phase):** im Projektordner `G:\Claude\Tools\graphify-venv\Scripts\python.exe scripts\graphify\update_graph.py`. Code wird vollständig erfasst; Konzeptknoten aus Dokumenten (PLAN.md, CLAUDE.md) stammen aus dem Erstaufbau und werden nicht automatisch erneuert.
 - **graphify:** `graphify.exe` wird blockiert. Abfrage im Projektordner mit `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Vor dem Lesen vieler Dateien zuerst den Graph fragen.
 - **Playwright:** nur `chromium.launch({ channel: 'msedge' })`, keine Browser herunterladen.
 
