@@ -14,4 +14,5 @@ test-results/
 blob-report/
 playwright/.cache/
 
-# graphify-out/ bleibt bewusst versioniert (nicht ignorieren)
+# graphify-out/ bleibt bewusst versioniert (nicht ignorieren), nur der Cache nicht
+graphify-out/cache/
