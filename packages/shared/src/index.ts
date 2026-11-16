@@ -17,3 +17,5 @@ export * from './schemas/playtime.js';
 export * from './schemas/event.js';
 export * from './schemas/placement.js';
 export * from './schemas/rating.js';
+
+export * from './dto/index.js';

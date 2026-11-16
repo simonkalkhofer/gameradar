@@ -1,0 +1,2 @@
+# The root .gitignore ignores .env.*; the development defaults contain no secrets and are versioned.
+!.env.development

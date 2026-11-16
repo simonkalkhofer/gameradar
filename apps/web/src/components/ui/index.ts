@@ -13,3 +13,5 @@ export type { EmptyStateProps } from './EmptyState';
 export { PageHeader } from './PageHeader';
 export type { PageHeaderProps } from './PageHeader';
 export { Skeleton, PageSkeleton } from './Skeleton';
+export { Dialog } from './Dialog';
+export type { DialogProps } from './Dialog';

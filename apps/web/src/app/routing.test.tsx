@@ -1,6 +1,14 @@
 import { fireEvent, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../test/renderApp';
+
+// The map page loads venues; development fixtures keep these routing tests off the network.
+beforeEach(() => {
+  vi.stubEnv('VITE_USE_FIXTURES', 'true');
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe('navigation', () => {
   it('shows exactly five entries in the specified order', async () => {
@@ -64,12 +72,13 @@ describe('navigation', () => {
 });
 
 describe('routing for guests', () => {
-  it('shows the map placeholder on / for guests', async () => {
+  it('shows the map page with search and filters on / for guests', async () => {
     renderApp('/');
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Spielorte in Wien' }),
-    ).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Anmelden' })).toHaveAttribute('href', '/anmelden');
+    ).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Ortsnamen suchen' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Filter' })).toBeVisible();
   });
 
   it.each([

@@ -3,12 +3,13 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { Providers } from '../app/Providers';
 import { routes } from '../app/routes';
 
-/** Renders the whole app (providers + lazy routes) at the given path. */
+/** Renders the whole app (providers + lazy routes) at the given path. Also returns the router. */
 export function renderApp(path = '/') {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  return render(
+  const result = render(
     <Providers>
       <RouterProvider router={router} />
     </Providers>,
   );
+  return { ...result, router };
 }

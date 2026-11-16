@@ -5,8 +5,10 @@ export const DEFAULT_API_BASE_URL = '/api/v1';
 export type AppConfig = {
   /** API base URL without trailing slash. */
   apiBaseUrl: string;
-  /** MapLibre style URL; empty string while no map is configured. */
+  /** MapLibre style URL (light); empty string while no map is configured. */
   mapStyleUrl: string;
+  /** Optional MapLibre style URL for the dark theme; empty = the light style is used. */
+  mapStyleUrlDark: string;
 };
 
 export function readConfig(env: ImportMetaEnv): AppConfig {
@@ -14,6 +16,7 @@ export function readConfig(env: ImportMetaEnv): AppConfig {
   return {
     apiBaseUrl,
     mapStyleUrl: env.VITE_MAP_STYLE_URL?.trim() ?? '',
+    mapStyleUrlDark: env.VITE_MAP_STYLE_URL_DARK?.trim() ?? '',
   };
 }
 

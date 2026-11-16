@@ -67,7 +67,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 2.3b | Web Anmelde-, Registrier- und Profilseiten (braucht API-Vertrag aus 2.1/2.2) | sonnet | offen |
 | 2.4 | Web Onboarding, GSAP-Grundlage, RankTransition | sonnet | erledigt |
 | 3.1 | API Orte, Filter, Gast-Sicht, Lieblingsplätze | sonnet | offen |
-| 3.2 | Web Karte, Filter, Liste, Lieblingsplätze | sonnet | offen |
+| 3.2 | Web Karte, Filter, Suche, Liste, Vorschaukarte, Detailseite (Gast); API-Vertrag in `packages/shared/src/dto` | sonnet | erledigt (gegen Entwicklungs-Fixture; Lieblingsplätze folgen mit 3.1/Auth) |
 | 3.3 | PMTiles Wien, Kachelserver | sonnet | offen |
 | 4.1 | API Spielzeiten | sonnet | offen |
 | 4.2 | API Warteliste, Einladungen, vereinbartes Spiel | sonnet | offen |
@@ -104,6 +104,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 0.3 | sonnet | Manager: YAML lädt, nur `web` veröffentlicht einen Port, `db` nur im Netz `backend`, alle Compose-Variablen in `.env.example`, kein Klartext-Secret, Format grün; Compose-Datei und API-Dockerfile gelesen. NICHT geprüft (kein Docker): Image-Tags, Builds, nginx-Start, Healthchecks, Workflows auf GitHub. |
 | 2.3a | sonnet | Manager: Lint, Typecheck, Build, Format grün; 61 Web-Tests + 319 Shared-Tests grün; keine externen Hosts im Build. Browser: Handy 375 px (Navigation fix unten, 5 Einträge je 68 px hoch, kein Querscrollen), Desktop 1280 px (linke Schiene 256 px), hell/dunkel folgt dem System, Umschalter Hell/System setzt `data-theme` und `localStorage`, keine Konsolenfehler. |
 | 2.4 | sonnet | Manager: 97 Web-Tests grün, Build grün, GSAP nicht im Haupt-Bundle; per Grep: alle GSAP-Aufrufe über `useMotion`/`useGSAP` + `gsap.matchMedia`, keine Layout-Eigenschaften, keine Keyframes. Browser (375 px, dunkel): Erststart-Umleitung, Pfeiltasten, Fokus auf Überschrift, Rang-Demo mit Live-Region, Esc. Befund des Managers: bei ~1 Bild/s blieb Inhalt sekundenlang unsichtbar → nachgebessert (`lagSmoothing(0)`), nachgemessen: nach 1,5 s 0 verdeckte Elemente. React Bits: ShapeGrid, SplitText; Counter/CountUp verworfen (brauchen `motion`). Wischen auf Touch ungeprüft. |
+| 3.2 | sonnet | Manager: 167 Web-Tests + 349 Shared-Tests grün, Build grün, im dist weder „Testplatz“ noch Kachel-URL, keine festen externen URLs im Code. Browser (375 px): Karte mit Kacheln, Clustern, Markern; Sportfilter (9 Orte, URL `?sport=basketball`); Liste; Filter-Dialog (Fokus, Esc, Fokus-Rückkehr); Detailseite als Gast ohne Spielzeiten (TS-02); frischer Tab ohne Konsolenfehler. Befunde des Managers: Attribution im dunklen Design unlesbar → behoben und nachgemessen (`rgb(157,176,204)` auf `rgb(14,23,41)`); Kartenstil bei Systemwechsel → Hook gehärtet, nachgestellt: dunkler Stil lädt ohne Neuladen. Nicht geprüft: echte Standortfreigabe, Touch-Gesten, Screenreader. |
 
 ### Offene Prüfliste für 0.3, sobald Docker installiert ist
 
@@ -123,6 +124,9 @@ Offene Folgepunkte aus 0.3: `trust proxy`, `helmet`, `cookie-parser`, Cookie `se
 - **graphify-Update (nach jeder Phase):** im Projektordner `G:\Claude\Tools\graphify-venv\Scripts\python.exe scripts\graphify\update_graph.py`. Code wird vollständig erfasst; Konzeptknoten aus Dokumenten (PLAN.md, CLAUDE.md) stammen aus dem Erstaufbau und werden nicht automatisch erneuert.
 - **graphify:** `graphify.exe` wird blockiert. Abfrage im Projektordner mit `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Vor dem Lesen vieler Dateien zuerst den Graph fragen.
 - **Frontend:** Farben nur als Token in `apps/web/src/styles/tokens.css` (`light-dark()`), der Kontrast-Test parst diese Datei. Sportfarben nur als Füllung mit schwarzem/weißem Icon, nie als Textfarbe; Kartenmarker brauchen eine Kontur. `@testing-library/user-event` ist nicht freigegeben (Tests mit `fireEvent`). Das Inline-Theme-Skript in `index.html` braucht bei einer strikten CSP einen Hash.
+- **API-Vertrag Orte/Sportarten:** `packages/shared/src/dto` ist verbindlich für Backend-Task 3.1 (`GET /sports`, `GET /venues`, `GET /venues/:id`; Query mit `parseVenueQueryParams` parsen; Zeitraum wirkt nur auf Events; `distanceMeters` nur mit `near`; keine Personen in der Gast-Sicht). Sobald die API steht: `VITE_USE_FIXTURES=false`.
+- **Karte:** Style-URLs nur über `VITE_MAP_STYLE_URL` / `_DARK`. Der eigene Style (Task 3.3) braucht Glyphen „Noto Sans Regular“ und die ODbL-Attribution. CSP (10.3): `worker-src blob:`, `img-src data: blob:`, `connect-src` Kachel-URL. Standort nur über `LocationContext`, nie speichern.
+- **Vorschau des Managers:** Dev-Server über die Einträge `gameradar-web` / `gameradar-api` in `G:\Claude\.claude\launch.json`. Die Vorschau rendert teils nur ~1 Bild/s; Messungen mit Wartezeit ≥ 10 s.
 - **Dev-Server:** Vor dem Start prüfen, ob auf Port 5173 bzw. 3000 schon ein Server läuft, und diesen mitbenutzen. Selbst gestartete Server am Ende sicher beenden (Prozess prüfen, nicht nur annehmen).
 - **Playwright:** nur `chromium.launch({ channel: 'msedge' })`, keine Browser herunterladen.
 

@@ -1,11 +1,12 @@
 type Listener = (event: { matches: boolean; media: string }) => void;
 
-const state = { reduce: false };
+const state = { reduce: false, dark: false };
 const listeners = new Set<{ query: string; callback: Listener }>();
 
 function matchesQuery(query: string): boolean {
   if (query.includes('prefers-reduced-motion: no-preference')) return !state.reduce;
   if (query.includes('prefers-reduced-motion: reduce')) return state.reduce;
+  if (query.includes('prefers-color-scheme: dark')) return state.dark;
   return false;
 }
 
@@ -43,5 +44,18 @@ export function setReducedMotion(reduce: boolean): void {
   if (!changed) return;
   for (const item of [...listeners]) {
     item.callback({ matches: matchesQuery(item.query), media: item.query });
+  }
+}
+
+/** Switches the emulated system color scheme and fires "change" for dark-scheme listeners. */
+export function setSystemColorScheme(scheme: 'light' | 'dark'): void {
+  if (!window.matchMedia) window.matchMedia = createMatchMedia();
+  const dark = scheme === 'dark';
+  if (state.dark === dark) return;
+  state.dark = dark;
+  for (const item of [...listeners]) {
+    if (item.query.includes('prefers-color-scheme: dark')) {
+      item.callback({ matches: dark, media: item.query });
+    }
   }
 }

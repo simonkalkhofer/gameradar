@@ -82,7 +82,7 @@ Design-Tokens und Theme:
 - **Neue Farben nur als Token** in `tokens.css` (immer beide Designs) und dann im Test abdecken. Keine Hex-Werte oder Tailwind-Farbklassen in Komponenten. Einzige Ausnahme: Sportfarben kommen aus `DEFAULT_SPORTS[].color` und werden per CSS-Variable `--sport-color` gesetzt (Icon darauf: schwarz/weiß je Kontrast, nie als Text auf Flächen).
 - Theme: `data-theme="system|light|dark"` am `<html>`; `system` folgt `prefers-color-scheme` (über `color-scheme` in `base.css`). Wahl in `localStorage` (`gameradar-theme`), gesetzt von `ThemeProvider`/`applyTheme`. Ein Inline-Skript in `index.html` setzt das Theme vor dem ersten Paint. `<meta name="theme-color">` je Design; die Farbwerte in `index.html` und `theme.ts` müssen `--color-bg` entsprechen (Test prüft das).
 - Rem-basiert (Browser-Schriftgröße bleibt wirksam), System-Schriftstapel, Touch-Ziele >= 44 px, Safe-Areas über `--safe-*`, Navigationshöhe über `--nav-block`. Animationen: siehe Abschnitt „Animationen“ (GSAP); eigene CSS-Übergänge nur bei Hover/Fokus (bei `prefers-reduced-motion` aus).
-- Konfiguration: `VITE_API_BASE_URL` (Standard `/api/v1`), `VITE_MAP_STYLE_URL`; Vorlage `apps/web/.env.example`. Seitentitel setzt `PageHeader` über `<title>` (React 19).
+- Konfiguration: `VITE_API_BASE_URL` (Standard `/api/v1`), `VITE_MAP_STYLE_URL` (+ `_DARK`, `VITE_USE_FIXTURES`, siehe Abschnitt Karte); Vorlage `apps/web/.env.example`. Seitentitel setzt `PageHeader` über `<title>` (React 19).
 
 ## Animationen (`apps/web`)
 
@@ -92,6 +92,15 @@ Design-Tokens und Theme:
 - Tests: `test-setup.ts` stellt `matchMedia` bereit (Standard: volle Bewegung), `setReducedMotion(true)` aus `src/test/matchMedia.ts` schaltet um. Bei voller Bewegung stehen Elemente kurz auf `opacity: 0`: dann `toBeInTheDocument` statt `toBeVisible` prüfen, keine Zeiten abwarten.
 - React Bits: Ordner `src/components/reactbits/` (Herkunft, Lizenz, Anpassungen, verworfene Komponenten in dessen `README.md`). Nur über den Skill `react-bits` mit `rb-add.mjs`, absolutem `--dest`, Variante `TS-TW`, ohne `--install`; nie aus dem Gedächtnis; kein Zusatzpaket außer `gsap`/`@gsap/react` (sonst GSAP-Eigenlösung); jede Anpassung im Dateikopf kommentieren; nur wenige, gezielt gewählte Komponenten (aktuell `ShapeGrid`, `SplitText`).
 - Wiederverwendbar: `RankTransition` (bekommt ein `LevelVerdictResult`; Live-Region mit „Anfänger 10 → Fortgeschritten 1 (Aufstieg)“; zum erneuten Abspielen neuen `key` setzen), `EloTransition`, `AnimatedNumber` (alle in `components/ranking/`).
+
+## Karte (`apps/web/src/features/map`, Seite `pages/MapPage.tsx`, Detail `pages/VenueDetailPage.tsx`)
+
+- **API-Vertrag** (zod-Schemas, Typen, `formatDistance`, Pfade): `packages/shared/src/dto/` (`SportDto`, `VenueListItemDto`, `VenueDetailDto`, `venueQuerySchema`, `VENUE_API_PATHS`). Endpunkte: `GET /api/v1/sports`, `GET /api/v1/venues` (alle Treffer ohne Paging; Filter als Query-String, Wire-Format in `venueQueryToParams`/`parseVenueQueryParams`), `GET /api/v1/venues/:id`. Gast-Sicht (E8): keine Personen, Spielzeiten, Wartelisten. Das Backend (3.1) nutzt dieselben Schemas.
+- **Datenzugriff**: `features/map/api/hooks.ts` (`useSports`, `useVenues`, `useVenue`; TanStack Query + `apiFetch`, Antworten per zod geprüft).
+- **Style-URLs nur per Konfiguration**: `VITE_MAP_STYLE_URL` (hell), optional `VITE_MAP_STYLE_URL_DARK`; ohne URL zeigt die Karte einen Hinweis, die Liste bleibt nutzbar. Entwicklung: `apps/web/.env.development` (OpenFreeMap, ohne Schlüssel). `pmtiles://` ist als Protokoll registriert (eigener Kachelserver später nur per URL). Cluster-Zahlen nutzen die Schrift „Noto Sans Regular“ aus dem Style (Glyphen).
+- **Entwicklungs-Fixture**: `VITE_USE_FIXTURES=true` (nur in Entwicklungsbuilds, steht in `.env.development`) liefert Sportarten und Testorte aus `src/dev/fixtures/` (dynamischer Import, nicht im Produktions-Bundle). Mit Backend: Variable auf `false` setzen bzw. entfernen, mehr ist im Frontend nicht nötig.
+- **Standort** nur im Speicher (`LocationContext`), erst nach Erklär-Dialog; nie in `localStorage` oder URL. Filter (außer Entfernung) stehen in der URL (`sport`, `bezirk`, `q`, `zeit`, `ansicht`).
+- MapLibre ist ein eigener, lazy geladener Chunk (`MapView.tsx`); Tests ersetzen `MapView` durch einen Stellvertreter (WebGL fehlt in jsdom). Der Maplibre-Worker kommt über `setWorkerUrl(...?url)` (sonst bricht er mit Vite-Dep-Optimierung).
 
 ## graphify
 
