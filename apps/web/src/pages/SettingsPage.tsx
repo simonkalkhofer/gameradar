@@ -1,5 +1,8 @@
+import { Link } from 'react-router';
+import { Sparkles } from 'lucide-react';
 import { useTheme } from '../app/ThemeProvider';
 import { THEME_LABELS_DE, THEME_PREFERENCES } from '../app/theme';
+import { buttonStyles } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { PageHeader } from '../components/ui/PageHeader';
 
@@ -42,6 +45,19 @@ export function SettingsPage() {
             ))}
           </div>
         </fieldset>
+      </Card>
+      <Card as="section" aria-labelledby="intro-heading" className="mt-4">
+        <h2 id="intro-heading" className="text-lg font-extrabold tracking-tight">
+          Einführung
+        </h2>
+        <p className="mt-1 text-fg-muted">
+          Die Kurzeinführung zeigt dir in vier Schritten, wie GameRadar und das Ranking
+          funktionieren.
+        </p>
+        <Link to="/willkommen" className={`mt-3 ${buttonStyles('secondary', 'md')}`}>
+          <Sparkles aria-hidden="true" className="size-5" />
+          Einführung erneut ansehen
+        </Link>
       </Card>
     </div>
   );

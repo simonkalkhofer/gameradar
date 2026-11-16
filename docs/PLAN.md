@@ -65,7 +65,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 2.2 | API Profil, Foto, Konto löschen | sonnet | offen |
 | 2.3a | Web App-Rahmen, Designsystem, Navigation, Grund-Komponenten | sonnet | erledigt |
 | 2.3b | Web Anmelde-, Registrier- und Profilseiten (braucht API-Vertrag aus 2.1/2.2) | sonnet | offen |
-| 2.4 | Web Onboarding | sonnet | offen |
+| 2.4 | Web Onboarding, GSAP-Grundlage, RankTransition | sonnet | erledigt |
 | 3.1 | API Orte, Filter, Gast-Sicht, Lieblingsplätze | sonnet | offen |
 | 3.2 | Web Karte, Filter, Liste, Lieblingsplätze | sonnet | offen |
 | 3.3 | PMTiles Wien, Kachelserver | sonnet | offen |
@@ -103,6 +103,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 1.2 | opus (Autor) + opus (Review) | Review: 101 Mio. ELO-Fälle und 240 Level-Fälle gegen unabhängige Referenz ohne Abweichung; 0 kritisch, 3 mittel, 5 niedrig. Auflagen 1–6 nachgebessert. Manager: 319 Tests grün, Befunde 1, 4, 5 nachgestellt und als behoben bestätigt, TS-09/TS-09a einzeln grün. |
 | 0.3 | sonnet | Manager: YAML lädt, nur `web` veröffentlicht einen Port, `db` nur im Netz `backend`, alle Compose-Variablen in `.env.example`, kein Klartext-Secret, Format grün; Compose-Datei und API-Dockerfile gelesen. NICHT geprüft (kein Docker): Image-Tags, Builds, nginx-Start, Healthchecks, Workflows auf GitHub. |
 | 2.3a | sonnet | Manager: Lint, Typecheck, Build, Format grün; 61 Web-Tests + 319 Shared-Tests grün; keine externen Hosts im Build. Browser: Handy 375 px (Navigation fix unten, 5 Einträge je 68 px hoch, kein Querscrollen), Desktop 1280 px (linke Schiene 256 px), hell/dunkel folgt dem System, Umschalter Hell/System setzt `data-theme` und `localStorage`, keine Konsolenfehler. |
+| 2.4 | sonnet | Manager: 97 Web-Tests grün, Build grün, GSAP nicht im Haupt-Bundle; per Grep: alle GSAP-Aufrufe über `useMotion`/`useGSAP` + `gsap.matchMedia`, keine Layout-Eigenschaften, keine Keyframes. Browser (375 px, dunkel): Erststart-Umleitung, Pfeiltasten, Fokus auf Überschrift, Rang-Demo mit Live-Region, Esc. Befund des Managers: bei ~1 Bild/s blieb Inhalt sekundenlang unsichtbar → nachgebessert (`lagSmoothing(0)`), nachgemessen: nach 1,5 s 0 verdeckte Elemente. React Bits: ShapeGrid, SplitText; Counter/CountUp verworfen (brauchen `motion`). Wischen auf Touch ungeprüft. |
 
 ### Offene Prüfliste für 0.3, sobald Docker installiert ist
 

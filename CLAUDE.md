@@ -70,8 +70,9 @@ Ordner in `apps/web/src`:
 
 - `app/` App-Infrastruktur: `routes.tsx` (Routen, alle Seiten lazy), `AppShell.tsx` (Skip-Link, Navigation, `main`), `Providers.tsx` (Theme, React Query, Auth), `config.ts` (`import.meta.env`), `api/client.ts` (`apiFetch`, `ApiError`, `setAccessTokenProvider`), `auth/` (`AuthProvider`/`useAuth` = Platzhalter, immer Gast; `RequireAuth`), `theme.ts` + `ThemeProvider.tsx`, `navigation.ts` (die fünf Nav-Einträge), Fehlerbehandlung (`AppErrorBoundary`, `ErrorFallback`)
 - `components/` fachliche Komponenten (`SportBadge`/`SportIcon`, `LevelBadge`, `RadarMotif`, `sportIcons.ts` = Zuordnung `iconKey` → lucide-Icon); `components/ui/` Grund-Komponenten (Button, IconButton, Card, FormField/Input, Badge, EmptyState, PageHeader, Skeleton), keine UI-Bibliothek
+- `features/` fachliche Bereiche (bisher `onboarding/`: Route `/willkommen`, Schlüssel `gameradar-onboarding-done`); `components/ranking/` (`RankTransition`, `EloTransition`, `AnimatedNumber`); `components/reactbits/` (übernommene React-Bits-Komponenten)
 - `pages/` eine Datei pro Route, benannter Export (`MapPage`, `SettingsPage`, ...); neue Seite = Datei + Eintrag in `app/routes.tsx`
-- `styles/` `tokens.css` (Design-Tokens), `base.css` (Grundstile), `index.css` (Einstieg); `lib/` reine Helfer (`color.ts`: WCAG-Kontrast)
+- `styles/` `tokens.css` (Design-Tokens), `base.css` (Grundstile), `index.css` (Einstieg); `lib/` reine Helfer (`color.ts`: WCAG-Kontrast, `useTokenColors.ts`, `motion/` = GSAP-Grundlage)
 - Tests liegen neben dem Code (`*.test.ts(x)`), `test/renderApp.tsx` rendert die ganze App an einer Route
 
 Design-Tokens und Theme:
@@ -80,8 +81,17 @@ Design-Tokens und Theme:
 - Der Kontrast-Test (`src/styles/contrast.test.ts`) liest genau diese Datei: Text/Fläche >= 4.5:1, Akzent-/Danger-Button >= 4.5:1, Badge-Text auf `-soft`-Fläche >= 4.5:1, Fokus-Ring und `border-strong` >= 3:1.
 - **Neue Farben nur als Token** in `tokens.css` (immer beide Designs) und dann im Test abdecken. Keine Hex-Werte oder Tailwind-Farbklassen in Komponenten. Einzige Ausnahme: Sportfarben kommen aus `DEFAULT_SPORTS[].color` und werden per CSS-Variable `--sport-color` gesetzt (Icon darauf: schwarz/weiß je Kontrast, nie als Text auf Flächen).
 - Theme: `data-theme="system|light|dark"` am `<html>`; `system` folgt `prefers-color-scheme` (über `color-scheme` in `base.css`). Wahl in `localStorage` (`gameradar-theme`), gesetzt von `ThemeProvider`/`applyTheme`. Ein Inline-Skript in `index.html` setzt das Theme vor dem ersten Paint. `<meta name="theme-color">` je Design; die Farbwerte in `index.html` und `theme.ts` müssen `--color-bg` entsprechen (Test prüft das).
-- Rem-basiert (Browser-Schriftgröße bleibt wirksam), System-Schriftstapel, Touch-Ziele >= 44 px, Safe-Areas über `--safe-*`, Navigationshöhe über `--nav-block`. Animationen: nur CSS-Übergänge bei Hover/Fokus (bei `prefers-reduced-motion` aus); GSAP kommt erst im Onboarding-Task.
+- Rem-basiert (Browser-Schriftgröße bleibt wirksam), System-Schriftstapel, Touch-Ziele >= 44 px, Safe-Areas über `--safe-*`, Navigationshöhe über `--nav-block`. Animationen: siehe Abschnitt „Animationen“ (GSAP); eigene CSS-Übergänge nur bei Hover/Fokus (bei `prefers-reduced-motion` aus).
 - Konfiguration: `VITE_API_BASE_URL` (Standard `/api/v1`), `VITE_MAP_STYLE_URL`; Vorlage `apps/web/.env.example`. Seitentitel setzt `PageHeader` über `<title>` (React 19).
+
+## Animationen (`apps/web`)
+
+- Nur GSAP, ausschließlich über `useMotion` (`src/lib/motion/matchMedia.ts`; kapselt `useGSAP` + `gsap.matchMedia()` mit `(prefers-reduced-motion: reduce)` / `no-preference`). Import immer aus `src/lib/motion` (`gsap`, `useGSAP`, `Observer`, `DURATION`, `EASE`, `DISTANCE`, `STAGGER`); Plugins nur dort registrieren (`gsap.ts`).
+- Regeln: Animation immer in `useMotion`/`useGSAP` mit `scope` (Cleanup und Revert automatisch, `revertOnUpdate` ist Standard); nur `transform` (x, y, scale, rotation) und `opacity`/`autoAlpha`, nie Layout-Eigenschaften; Dauer Standard <= 0.3 s, große Übergänge <= 0.5 s; bei reduzierter Bewegung (`reduced` im Callback) keine Bewegung, Zustand sofort; nie die Bedienung verzögern (ein Klick beendet laufende Animationen, Revert springt in den natürlichen Zustand); Inhalte ohne JS sichtbar (`from`/`fromTo`, nichts per CSS dauerhaft verstecken); `will-change` nur gezielt und wieder entfernen; keine `@keyframes`, keine andere Animationsbibliothek.
+- Lag-Smoothing ist aus (`gsap.ticker.lagSmoothing(0)` in `gsap.ts`), damit Inhalte auch bei gedrosselter Bildrate nach echter Zeit erscheinen.
+- Tests: `test-setup.ts` stellt `matchMedia` bereit (Standard: volle Bewegung), `setReducedMotion(true)` aus `src/test/matchMedia.ts` schaltet um. Bei voller Bewegung stehen Elemente kurz auf `opacity: 0`: dann `toBeInTheDocument` statt `toBeVisible` prüfen, keine Zeiten abwarten.
+- React Bits: Ordner `src/components/reactbits/` (Herkunft, Lizenz, Anpassungen, verworfene Komponenten in dessen `README.md`). Nur über den Skill `react-bits` mit `rb-add.mjs`, absolutem `--dest`, Variante `TS-TW`, ohne `--install`; nie aus dem Gedächtnis; kein Zusatzpaket außer `gsap`/`@gsap/react` (sonst GSAP-Eigenlösung); jede Anpassung im Dateikopf kommentieren; nur wenige, gezielt gewählte Komponenten (aktuell `ShapeGrid`, `SplitText`).
+- Wiederverwendbar: `RankTransition` (bekommt ein `LevelVerdictResult`; Live-Region mit „Anfänger 10 → Fortgeschritten 1 (Aufstieg)“; zum erneuten Abspielen neuen `key` setzen), `EloTransition`, `AnimatedNumber` (alle in `components/ranking/`).
 
 ## graphify
 
