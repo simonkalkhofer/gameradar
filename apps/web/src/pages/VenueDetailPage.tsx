@@ -3,6 +3,7 @@ import { ArrowLeft, MapPinOff, ServerCrash } from 'lucide-react';
 import type { VenueSource } from '@gameradar/shared';
 import { ApiError } from '../app/api/client';
 import { useAuth } from '../app/auth/AuthProvider';
+import { HELP_SOURCES_PATH } from '../app/paths';
 import { Badge } from '../components/ui/Badge';
 import { Button, buttonStyles } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -101,7 +102,12 @@ export function VenueDetailPage() {
             </ul>
           </>
         ) : null}
-        <p className="mt-4 text-sm text-fg-muted">Datenquelle: {SOURCE_LABELS[venue.source]}</p>
+        <p className="mt-4 text-sm text-fg-muted">
+          Datenquelle: {SOURCE_LABELS[venue.source]}.{' '}
+          <Link to={HELP_SOURCES_PATH} className="font-semibold text-accent underline">
+            Datenquellen und Lizenzen
+          </Link>
+        </p>
       </Card>
 
       {status === 'guest' ? (

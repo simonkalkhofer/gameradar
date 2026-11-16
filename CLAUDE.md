@@ -85,6 +85,14 @@ Design-Tokens und Theme:
 - Rem-basiert (Browser-Schriftgröße bleibt wirksam), System-Schriftstapel, Touch-Ziele >= 44 px, Safe-Areas über `--safe-*`, Navigationshöhe über `--nav-block`. Animationen: siehe Abschnitt „Animationen“ (GSAP); eigene CSS-Übergänge nur bei Hover/Fokus (bei `prefers-reduced-motion` aus).
 - Konfiguration: `VITE_API_BASE_URL` (Standard `/api/v1`), `VITE_MAP_STYLE_URL` (+ `_DARK`, `VITE_USE_FIXTURES`, siehe Abschnitt Karte); Vorlage `apps/web/.env.example`. Seitentitel setzt `PageHeader` über `<title>` (React 19).
 
+## Hilfe und Rechtstexte (`apps/web`)
+
+- Seiten: `/hilfe` (`pages/HelpPage.tsx`, FAQ als native `<details>`, Sprungmarken je Abschnitt; Anker wie `/hilfe#datenquellen` öffnen und fokussieren den Eintrag über `lib/useHashTarget.ts`) und `/datenschutz` (`pages/PrivacyPage.tsx`). Beide sind für Gäste offen und lazy. Pfade und Anker stehen in `app/paths.ts`.
+- Inhalte als Daten/Komponenten: `features/help/content.tsx` (FAQ-Abschnitte), `features/legal/content.tsx` (Datenschutz-Abschnitte), `features/legal/retention.ts` (Löschfristen laut SRS 4.1.2; fehlen in `@gameradar/shared`, das Backend muss dieselben Zahlen nutzen), `features/help/sources.ts` (Quellenangaben).
+- **Zahlen und Bezeichnungen aus Konstanten, nicht abtippen**: Stufen (`TIER_LABELS_DE`), Bewertungstexte (`LEVEL_VERDICT_LABELS_DE`), K-Faktoren, ELO-Bereich, Level-Grenzen, Mindestlängen, Alter für die Elternzustimmung, Team-/Einzelsportarten (aus `DEFAULT_SPORTS` über `sportSupportsResults`), Speicherschlüssel des Browsers (`THEME_STORAGE_KEY`, `ONBOARDING_STORAGE_KEY`). Beispiele (Aufstieg, ELO 1500 gegen 1500) werden mit `applyLevelVerdict`/`rateEloGame` berechnet.
+- Ändert sich Verhalten (Ranking, Fristen, gespeicherte Daten, neue Browser-Speicherung, neue Empfänger), müssen FAQ und Datenschutzerklärung im selben Zug angepasst werden.
+- **Die Datenschutzerklärung ist ein ENTWURF**: Hinweiskasten über `SHOW_DRAFT_NOTICE`/`DRAFT_NOTICE_TEXT` in `features/legal/draftNoticeConfig.ts`, Platzhalter in eckigen Klammern (`<Placeholder>`) für Verantwortliche, Hosting, E-Mail-Dienst, Logdateien u. a. Keine echten Personen- oder Kontaktdaten eintragen. Vor der Veröffentlichung rechtlich prüfen lassen, Platzhalter ergänzen, dann den Hinweiskasten entfernen. Impressum und Nutzungsbedingungen gibt es noch nicht.
+
 ## Animationen (`apps/web`)
 
 - Nur GSAP, ausschließlich über `useMotion` (`src/lib/motion/matchMedia.ts`; kapselt `useGSAP` + `gsap.matchMedia()` mit `(prefers-reduced-motion: reduce)` / `no-preference`). Import immer aus `src/lib/motion` (`gsap`, `useGSAP`, `Observer`, `DURATION`, `EASE`, `DISTANCE`, `STAGGER`); Plugins nur dort registrieren (`gsap.ts`).

@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SportBadge } from '../../components/SportBadge';
+import { HELP_PATH } from '../../app/paths';
 import { buttonStyles } from '../../components/ui/Button';
 import { RankDemo } from './RankDemo';
 
@@ -161,6 +162,12 @@ function StartStep({ onLeave }: StepProps) {
           Standort und Benachrichtigungen fragen wir erst später und nur dann, wenn du sie brauchst.
           Vorher erklären wir dir, wofür.
         </span>
+      </p>
+      <p {...ITEM} className="mt-4 text-center text-sm text-fg-muted">
+        Fragen?{' '}
+        <Link to={HELP_PATH} onClick={onLeave} className="font-semibold text-accent underline">
+          Zur Hilfe
+        </Link>
       </p>
     </>
   );

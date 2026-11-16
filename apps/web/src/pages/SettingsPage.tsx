@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { Sparkles } from 'lucide-react';
+import { CircleHelp, ShieldCheck, Sparkles } from 'lucide-react';
+import { HELP_PATH, PRIVACY_PATH } from '../app/paths';
 import { useTheme } from '../app/ThemeProvider';
 import { THEME_LABELS_DE, THEME_PREFERENCES } from '../app/theme';
 import { buttonStyles } from '../components/ui/Button';
@@ -58,6 +59,24 @@ export function SettingsPage() {
           <Sparkles aria-hidden="true" className="size-5" />
           Einführung erneut ansehen
         </Link>
+      </Card>
+      <Card as="section" aria-labelledby="info-heading" className="mt-4">
+        <h2 id="info-heading" className="text-lg font-extrabold tracking-tight">
+          Hilfe und Datenschutz
+        </h2>
+        <p className="mt-1 text-fg-muted">
+          Antworten auf häufige Fragen und die Informationen zu deinen Daten.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <Link to={HELP_PATH} className={buttonStyles('secondary', 'md')}>
+            <CircleHelp aria-hidden="true" className="size-5" />
+            Hilfe & FAQ
+          </Link>
+          <Link to={PRIVACY_PATH} className={buttonStyles('secondary', 'md')}>
+            <ShieldCheck aria-hidden="true" className="size-5" />
+            Datenschutz
+          </Link>
+        </div>
       </Card>
     </div>
   );

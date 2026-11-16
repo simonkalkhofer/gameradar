@@ -22,6 +22,7 @@ Diese Datei pflegt der Manager (Orchestrator). Subagents lesen sie, ändern sie 
 | E13 | ELO | Jede Person rechnet mit ihrem eigenen K-Faktor (32 für die ersten 30 Spiele, danach 16), Ergebnis auf ganze Zahl gerundet. Bereich 100–3000. |
 | E14 | Datenbank-Umgebung | Docker Desktop (installiert der Nutzer). Bis dahin nur Arbeiten ohne Datenbank. |
 | E16 | K-Faktor-Zähler (Annahme des Managers, Bestätigung des Nutzers offen) | Für „die ersten 30 Spiele“ zählen nur ELO-gewertete Spiele einer Person in der Sportart (bestätigt, beide eingestuft), auch wenn die Änderung bei 100/3000 gekappt wurde. Bei einer vom Admin neu vergebenen Start-ELO läuft der Zähler weiter. |
+| E17 | Standort und Entfernung (OFFEN, Nutzer entscheidet) | Derzeit sendet das Frontend den Standort auf 4 Nachkommastellen (~11 m) gerundet als Query-Parameter `near` an `GET /venues`. Empfehlung des Managers: Entfernung und Umkreisfilter im Browser berechnen (alle Orte werden ohnehin geladen), der Standort verlässt das Gerät nicht; `near`/`radiusMeters` aus dem Frontend-Aufruf entfernen, FAQ und Datenschutz anpassen. Alternative: serverseitige Umkreissuche behalten, dann auf 3 Nachkommastellen runden, per POST-Body senden und Query-Strings nicht protokollieren. Bis zur Entscheidung nichts am Backend-Vertrag ändern. |
 | E15 | Kann-Kriterien | Werden nicht umgesetzt. Season Pass: Architektur offenhalten (zentrale Berechtigungsprüfung), keine Bezahllogik. |
 
 ## 2. Architektur und Konventionen
@@ -87,6 +88,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 9.1 | Web Push, E-Mail-Fallback | sonnet | offen |
 | 9.2 | PWA, Cache | sonnet | offen |
 | 9.3 | Level-Filter, Orte vorschlagen, Statistik | sonnet | offen |
+| 10.5a | Web: Hilfe-/FAQ-Seite, Datenschutzerklärung (Entwurf), Datenquellen-Abschnitt | sonnet | erledigt (rechtliche Prüfung und Platzhalter offen; Impressum/Nutzungsbedingungen nicht beauftragt) |
 | 10.1 | Playwright TS-01 bis TS-11 | sonnet | offen |
 | 10.2 | Abdeckung Geschäftslogik ≥ 70 % | sonnet | offen |
 | 10.3 | Sicherheitsprüfung OWASP | opus | offen |
@@ -107,6 +109,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 2.4 | sonnet | Manager: 97 Web-Tests grün, Build grün, GSAP nicht im Haupt-Bundle; per Grep: alle GSAP-Aufrufe über `useMotion`/`useGSAP` + `gsap.matchMedia`, keine Layout-Eigenschaften, keine Keyframes. Browser (375 px, dunkel): Erststart-Umleitung, Pfeiltasten, Fokus auf Überschrift, Rang-Demo mit Live-Region, Esc. Befund des Managers: bei ~1 Bild/s blieb Inhalt sekundenlang unsichtbar → nachgebessert (`lagSmoothing(0)`), nachgemessen: nach 1,5 s 0 verdeckte Elemente. React Bits: ShapeGrid, SplitText; Counter/CountUp verworfen (brauchen `motion`). Wischen auf Touch ungeprüft. |
 | 3.2 | sonnet | Manager: 167 Web-Tests + 349 Shared-Tests grün, Build grün, im dist weder „Testplatz“ noch Kachel-URL, keine festen externen URLs im Code. Browser (375 px): Karte mit Kacheln, Clustern, Markern; Sportfilter (9 Orte, URL `?sport=basketball`); Liste; Filter-Dialog (Fokus, Esc, Fokus-Rückkehr); Detailseite als Gast ohne Spielzeiten (TS-02); frischer Tab ohne Konsolenfehler. Befunde des Managers: Attribution im dunklen Design unlesbar → behoben und nachgemessen (`rgb(157,176,204)` auf `rgb(14,23,41)`); Kartenstil bei Systemwechsel → Hook gehärtet, nachgestellt: dunkler Stil lädt ohne Neuladen. Nicht geprüft: echte Standortfreigabe, Touch-Gesten, Screenreader. |
 | 1.4a | sonnet | Manager: 98 API-Tests grün, Lint/Typecheck/Build/Format grün; Offline-Lauf selbst zweimal ausgeführt: 1385 Orte, identische Ausgabe, eindeutige IDs, alle 23 Bezirke, alle Koordinaten in Wien, `data/import` unversioniert, generischer User-Agent. Abweichung des Agents: zwei volle Abrufläufe statt einem (Overpass 2×). Datenlage: Fußball 832, Basketball 546, Tischtennis 375, Volleyball 282, Schach 21, Frisbee 0; ~70 % erzeugte Allgemeinnamen, ~73 % ohne Adresse. |
+| 10.5a | sonnet | Manager: 194 Web-Tests grün, Build grün, beide Seiten eigene Chunks, keine E-Mail-Adressen/Namen in den Texten (Grep). Browser (375 px): `/hilfe` mit 7 Abschnitten und 30 aufklappbaren Einträgen, `/datenschutz` mit Entwurfs-Hinweis, 13 Abschnitten und Platzhaltern, kein Querscrollen. Befund des Agents: Standort geht gerundet als `near`-Parameter an die API (siehe offene Entscheidung E17). |
 
 ### Offene Prüfliste für 0.3, sobald Docker installiert ist
 
