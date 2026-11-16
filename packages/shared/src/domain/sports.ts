@@ -3,7 +3,7 @@ import type { ScaleType, SportMode } from './enums.js';
 export type SportDefinition = {
   key: string;
   nameDe: string;
-  /** Name of a lucide icon (string only, lucide is not imported here). */
+  /** Export name of a lucide-react icon (string only; the web app maps it, verified against lucide-react 1.73). */
   iconKey: string;
   /** Uniform sport color (hex), readable on dark and light backgrounds. */
   color: string;
@@ -50,7 +50,7 @@ export const DEFAULT_SPORTS: readonly Readonly<SportDefinition>[] = Object.freez
       {
         key: 'table_tennis',
         nameDe: 'Tischtennis',
-        iconKey: 'Table2',
+        iconKey: 'Target',
         color: '#DB2777',
         scaleType: 'LEVEL',
         mode: 'SOLO',
@@ -58,7 +58,7 @@ export const DEFAULT_SPORTS: readonly Readonly<SportDefinition>[] = Object.freez
       {
         key: 'chess',
         nameDe: 'Schach',
-        iconKey: 'Crown',
+        iconKey: 'ChessKnight',
         color: '#0D9488',
         scaleType: 'ELO',
         mode: 'SOLO',

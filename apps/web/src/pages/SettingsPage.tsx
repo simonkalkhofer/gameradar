@@ -1,0 +1,48 @@
+import { useTheme } from '../app/ThemeProvider';
+import { THEME_LABELS_DE, THEME_PREFERENCES } from '../app/theme';
+import { Card } from '../components/ui/Card';
+import { PageHeader } from '../components/ui/PageHeader';
+
+const THEME_HINTS: Record<(typeof THEME_PREFERENCES)[number], string> = {
+  system: 'Folgt der Einstellung deines Geräts.',
+  light: 'Immer das helle Design.',
+  dark: 'Immer das dunkle Design.',
+};
+
+export function SettingsPage() {
+  const { preference, setPreference } = useTheme();
+
+  return (
+    <div className="mx-auto max-w-3xl p-5 pt-8">
+      <PageHeader title="Einstellungen" description="Passe GameRadar an dich an." />
+      <Card as="section" aria-labelledby="theme-heading" className="mt-6">
+        <fieldset>
+          <legend id="theme-heading" className="text-lg font-extrabold tracking-tight">
+            Design
+          </legend>
+          <div className="mt-3 flex flex-col gap-2">
+            {THEME_PREFERENCES.map((option) => (
+              <label
+                key={option}
+                className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 border-border-strong px-4 py-2 has-[:checked]:border-accent has-[:checked]:bg-accent-soft has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring"
+              >
+                <input
+                  type="radio"
+                  name="theme"
+                  value={option}
+                  checked={preference === option}
+                  onChange={() => setPreference(option)}
+                  className="size-5 shrink-0 accent-[var(--color-accent)]"
+                />
+                <span>
+                  <span className="block font-semibold">{THEME_LABELS_DE[option]}</span>
+                  <span className="block text-sm text-fg-muted">{THEME_HINTS[option]}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </Card>
+    </div>
+  );
+}

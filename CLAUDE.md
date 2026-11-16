@@ -64,6 +64,25 @@ Auf NTFS/Linux genügt `npm install`.
 - Conventional Commits; Commits macht der Manager nach der Prüfung
 - Neue Pakete außerhalb der freigegebenen Liste nur nach Rückfrage beim Nutzer
 
+## Frontend (`apps/web`)
+
+Ordner in `apps/web/src`:
+
+- `app/` App-Infrastruktur: `routes.tsx` (Routen, alle Seiten lazy), `AppShell.tsx` (Skip-Link, Navigation, `main`), `Providers.tsx` (Theme, React Query, Auth), `config.ts` (`import.meta.env`), `api/client.ts` (`apiFetch`, `ApiError`, `setAccessTokenProvider`), `auth/` (`AuthProvider`/`useAuth` = Platzhalter, immer Gast; `RequireAuth`), `theme.ts` + `ThemeProvider.tsx`, `navigation.ts` (die fünf Nav-Einträge), Fehlerbehandlung (`AppErrorBoundary`, `ErrorFallback`)
+- `components/` fachliche Komponenten (`SportBadge`/`SportIcon`, `LevelBadge`, `RadarMotif`, `sportIcons.ts` = Zuordnung `iconKey` → lucide-Icon); `components/ui/` Grund-Komponenten (Button, IconButton, Card, FormField/Input, Badge, EmptyState, PageHeader, Skeleton), keine UI-Bibliothek
+- `pages/` eine Datei pro Route, benannter Export (`MapPage`, `SettingsPage`, ...); neue Seite = Datei + Eintrag in `app/routes.tsx`
+- `styles/` `tokens.css` (Design-Tokens), `base.css` (Grundstile), `index.css` (Einstieg); `lib/` reine Helfer (`color.ts`: WCAG-Kontrast)
+- Tests liegen neben dem Code (`*.test.ts(x)`), `test/renderApp.tsx` rendert die ganze App an einer Route
+
+Design-Tokens und Theme:
+
+- Einzige Quelle: `src/styles/tokens.css`. Jede Farbe steht dort einmal als `--color-<name>: light-dark(#hell, #dunkel);` (6-stelliges Hex) in einem Tailwind-`@theme static`-Block; daraus entstehen Utilities wie `bg-surface`, `text-fg-muted`, `border-border-strong`. Die Tailwind-Standardpalette ist abgeschaltet.
+- Der Kontrast-Test (`src/styles/contrast.test.ts`) liest genau diese Datei: Text/Fläche >= 4.5:1, Akzent-/Danger-Button >= 4.5:1, Badge-Text auf `-soft`-Fläche >= 4.5:1, Fokus-Ring und `border-strong` >= 3:1.
+- **Neue Farben nur als Token** in `tokens.css` (immer beide Designs) und dann im Test abdecken. Keine Hex-Werte oder Tailwind-Farbklassen in Komponenten. Einzige Ausnahme: Sportfarben kommen aus `DEFAULT_SPORTS[].color` und werden per CSS-Variable `--sport-color` gesetzt (Icon darauf: schwarz/weiß je Kontrast, nie als Text auf Flächen).
+- Theme: `data-theme="system|light|dark"` am `<html>`; `system` folgt `prefers-color-scheme` (über `color-scheme` in `base.css`). Wahl in `localStorage` (`gameradar-theme`), gesetzt von `ThemeProvider`/`applyTheme`. Ein Inline-Skript in `index.html` setzt das Theme vor dem ersten Paint. `<meta name="theme-color">` je Design; die Farbwerte in `index.html` und `theme.ts` müssen `--color-bg` entsprechen (Test prüft das).
+- Rem-basiert (Browser-Schriftgröße bleibt wirksam), System-Schriftstapel, Touch-Ziele >= 44 px, Safe-Areas über `--safe-*`, Navigationshöhe über `--nav-block`. Animationen: nur CSS-Übergänge bei Hover/Fokus (bei `prefers-reduced-motion` aus); GSAP kommt erst im Onboarding-Task.
+- Konfiguration: `VITE_API_BASE_URL` (Standard `/api/v1`), `VITE_MAP_STYLE_URL`; Vorlage `apps/web/.env.example`. Seitentitel setzt `PageHeader` über `<title>` (React 19).
+
 ## graphify
 
 Der Wissensgraph liegt in `graphify-out/` (versioniert). Bei Codebase-Fragen zuerst dort nachsehen. Ohne LLM und ohne API-Key.

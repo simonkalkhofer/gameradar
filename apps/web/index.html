@@ -1,11 +1,33 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="system">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060b16" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <title>GameRadar</title>
+    <!-- Applies the saved theme before first paint (no flash of the wrong theme). -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var stored = window.localStorage.getItem('gameradar-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'system';
+          root.setAttribute('data-theme', theme);
+          if (theme !== 'system') {
+            var color = theme === 'dark' ? '#060b16' : '#edf1f7';
+            var metas = document.querySelectorAll('meta[name="theme-color"]');
+            for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
+          }
+        } catch (e) {
+          root.setAttribute('data-theme', 'system');
+        }
+      })();
+    </script>
   </head>
   <body>
+    <noscript>GameRadar benötigt JavaScript.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

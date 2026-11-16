@@ -16,5 +16,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     globals: false,
+    // Let `tokens.css?raw` return the real file text (contrast test parses it).
+    css: { include: [/tokens\.css/] },
   },
 });

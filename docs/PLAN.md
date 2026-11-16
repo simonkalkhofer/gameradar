@@ -63,7 +63,8 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 1.4 | Import OGD Wien / OSM, Bezirks- und Stadtgrenzen | sonnet | offen (braucht Docker) |
 | 2.1 | API Auth | opus + Review opus | offen |
 | 2.2 | API Profil, Foto, Konto löschen | sonnet | offen |
-| 2.3 | Web App-Rahmen, Design, Anmelde- und Profilseiten | sonnet | offen |
+| 2.3a | Web App-Rahmen, Designsystem, Navigation, Grund-Komponenten | sonnet | erledigt |
+| 2.3b | Web Anmelde-, Registrier- und Profilseiten (braucht API-Vertrag aus 2.1/2.2) | sonnet | offen |
 | 2.4 | Web Onboarding | sonnet | offen |
 | 3.1 | API Orte, Filter, Gast-Sicht, Lieblingsplätze | sonnet | offen |
 | 3.2 | Web Karte, Filter, Liste, Lieblingsplätze | sonnet | offen |
@@ -101,6 +102,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 1.1 | sonnet | Manager: Lint, Typecheck, Build, Format, 105 Tests grün, 100 % Zeilen; drei Schemas gelesen. |
 | 1.2 | opus (Autor) + opus (Review) | Review: 101 Mio. ELO-Fälle und 240 Level-Fälle gegen unabhängige Referenz ohne Abweichung; 0 kritisch, 3 mittel, 5 niedrig. Auflagen 1–6 nachgebessert. Manager: 319 Tests grün, Befunde 1, 4, 5 nachgestellt und als behoben bestätigt, TS-09/TS-09a einzeln grün. |
 | 0.3 | sonnet | Manager: YAML lädt, nur `web` veröffentlicht einen Port, `db` nur im Netz `backend`, alle Compose-Variablen in `.env.example`, kein Klartext-Secret, Format grün; Compose-Datei und API-Dockerfile gelesen. NICHT geprüft (kein Docker): Image-Tags, Builds, nginx-Start, Healthchecks, Workflows auf GitHub. |
+| 2.3a | sonnet | Manager: Lint, Typecheck, Build, Format grün; 61 Web-Tests + 319 Shared-Tests grün; keine externen Hosts im Build. Browser: Handy 375 px (Navigation fix unten, 5 Einträge je 68 px hoch, kein Querscrollen), Desktop 1280 px (linke Schiene 256 px), hell/dunkel folgt dem System, Umschalter Hell/System setzt `data-theme` und `localStorage`, keine Konsolenfehler. |
 
 ### Offene Prüfliste für 0.3, sobald Docker installiert ist
 
@@ -119,6 +121,8 @@ Offene Folgepunkte aus 0.3: `trust proxy`, `helmet`, `cookie-parser`, Cookie `se
 
 - **graphify-Update (nach jeder Phase):** im Projektordner `G:\Claude\Tools\graphify-venv\Scripts\python.exe scripts\graphify\update_graph.py`. Code wird vollständig erfasst; Konzeptknoten aus Dokumenten (PLAN.md, CLAUDE.md) stammen aus dem Erstaufbau und werden nicht automatisch erneuert.
 - **graphify:** `graphify.exe` wird blockiert. Abfrage im Projektordner mit `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Vor dem Lesen vieler Dateien zuerst den Graph fragen.
+- **Frontend:** Farben nur als Token in `apps/web/src/styles/tokens.css` (`light-dark()`), der Kontrast-Test parst diese Datei. Sportfarben nur als Füllung mit schwarzem/weißem Icon, nie als Textfarbe; Kartenmarker brauchen eine Kontur. `@testing-library/user-event` ist nicht freigegeben (Tests mit `fireEvent`). Das Inline-Theme-Skript in `index.html` braucht bei einer strikten CSP einen Hash.
+- **Dev-Server:** Vor dem Start prüfen, ob auf Port 5173 bzw. 3000 schon ein Server läuft, und diesen mitbenutzen. Selbst gestartete Server am Ende sicher beenden (Prozess prüfen, nicht nur annehmen).
 - **Playwright:** nur `chromium.launch({ channel: 'msedge' })`, keine Browser herunterladen.
 
 - **Laufwerk G: ist exFAT** (keine Symlinks/Junctions). Installation nur mit `npm run install:exfat`. Weitere Pakete: `NODE_OPTIONS="--require G:/Claude/Projekte/GameRadar/scripts/exfat-symlink-shim.cjs" npm i <paket> -w <workspace>`. Nach Änderungen an `packages/shared` zuerst `npm run build:shared`, sonst sehen Web und API den alten Stand.

@@ -1,0 +1,87 @@
+/*
+ * GameRadar design tokens - the SINGLE source of truth for colors, radii, shadows and fonts.
+ *
+ * Every color is declared once as `light-dark(<light>, <dark>)` with plain 6-digit hex values.
+ * The active scheme comes from `color-scheme` (see base.css): system by default, or forced via
+ * `<html data-theme="light|dark">`. The contrast test (src/styles/contrast.test.ts) parses this
+ * file, so keep the `--color-<name>: light-dark(#xxxxxx, #xxxxxx);` format.
+ *
+ * Rule: NEW COLORS ONLY AS TOKENS HERE. Never hard-code hex values in components.
+ */
+@theme static {
+  /* Drop Tailwind's default palette; only the tokens below exist. */
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-bg: light-dark(#edf1f7, #060b16);
+  --color-surface: light-dark(#ffffff, #0e1729);
+  --color-surface-raised: light-dark(#f6f8fc, #16223a);
+
+  /* Text */
+  --color-fg: light-dark(#0a1224, #e8effa);
+  --color-fg-muted: light-dark(#4b5a74, #9db0cc);
+
+  /* Borders: `border` is decorative, `border-strong` marks control boundaries (>= 3:1). */
+  --color-border: light-dark(#d5ddea, #22314d);
+  --color-border-strong: light-dark(#76869f, #5f7498);
+
+  /* Accent ("radar green"); also readable as text/icon color on all surfaces. */
+  --color-accent: light-dark(#00753a, #2ee887);
+  --color-on-accent: light-dark(#ffffff, #03140a);
+  --color-accent-soft: light-dark(#d6f2e3, #0e3322);
+
+  /* Status colors: readable as text/icon on surfaces and on their own `-soft` fill. */
+  --color-success: light-dark(#176b3a, #5ad68a);
+  --color-success-soft: light-dark(#daf1e2, #0f3322);
+  --color-warning: light-dark(#8a5200, #fbbf24);
+  --color-warning-soft: light-dark(#ffefc4, #3a2a07);
+  --color-danger: light-dark(#b3261e, #ff9188);
+  --color-danger-soft: light-dark(#fde3e0, #44161a);
+  --color-on-danger: light-dark(#ffffff, #2a0603);
+  --color-info: light-dark(#0b58cc, #80b6ff);
+  --color-info-soft: light-dark(#dbe7fc, #10305c);
+
+  /* Focus ring (3:1 against all surfaces) */
+  --color-focus-ring: light-dark(#1250d0, #9cc9ff);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* Shadows */
+  --shadow-card:
+    0 1px 2px light-dark(rgb(10 18 36 / 0.06), rgb(0 0 0 / 0.4)),
+    0 4px 16px light-dark(rgb(10 18 36 / 0.06), rgb(0 0 0 / 0.3));
+  --shadow-raised:
+    0 2px 6px light-dark(rgb(10 18 36 / 0.1), rgb(0 0 0 / 0.5)),
+    0 12px 32px light-dark(rgb(10 18 36 / 0.12), rgb(0 0 0 / 0.45));
+
+  /* Fonts: system stacks only, no web fonts from third-party servers. */
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Helvetica Neue',
+    Arial, sans-serif;
+}
+
+:root {
+  /* Safe areas (notches, home indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Bottom navigation: content height and the space it takes from the page (0 on desktop). */
+  --nav-height: 4.25rem;
+  --nav-block: calc(var(--nav-height) + var(--safe-bottom));
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --nav-block: 0px;
+  }
+}

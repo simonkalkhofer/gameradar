@@ -1,10 +1,17 @@
-import { APP_NAME } from '@gameradar/shared';
+import { useState } from 'react';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+import { AppErrorBoundary } from './app/AppErrorBoundary';
+import { Providers } from './app/Providers';
+import { routes } from './app/routes';
 
 export function App() {
+  const [router] = useState(() => createBrowserRouter(routes));
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2 bg-slate-900 p-6 text-center text-white">
-      <h1 className="text-4xl font-bold">{APP_NAME}</h1>
-      <p className="text-lg text-slate-300">bald verfügbar</p>
-    </main>
+    <AppErrorBoundary>
+      <Providers>
+        <RouterProvider router={router} />
+      </Providers>
+    </AppErrorBoundary>
   );
 }

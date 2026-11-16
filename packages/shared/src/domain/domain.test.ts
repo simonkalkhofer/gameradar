@@ -104,11 +104,19 @@ describe('default sports (E3)', () => {
     expect(new Set(DEFAULT_SPORTS.map((s) => s.color)).size).toBe(DEFAULT_SPORTS.length);
     for (const sport of DEFAULT_SPORTS) {
       expect(sport.color).toMatch(/^#[0-9A-Fa-f]{6}$/);
-      expect(sport.iconKey.length).toBeGreaterThan(0);
+      expect(sport.iconKey).toMatch(/^[A-Z][A-Za-z0-9]*$/);
       expect(sport.nameDe.length).toBeGreaterThan(0);
     }
     expect(FALLBACK_SPORT_COLOR).toMatch(/^#[0-9A-Fa-f]{6}$/);
-    expect(FALLBACK_SPORT_ICON_KEY.length).toBeGreaterThan(0);
+    expect(FALLBACK_SPORT_ICON_KEY).toBe('Trophy');
+    expect(DEFAULT_SPORTS.map((s) => s.iconKey)).toEqual([
+      'CircleDot',
+      'Goal',
+      'Volleyball',
+      'Disc',
+      'Target',
+      'ChessKnight',
+    ]);
   });
 
   it('assigns scale type and mode as specified', () => {
