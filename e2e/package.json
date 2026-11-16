@@ -1,0 +1,6 @@
+{
+  "name": "@gameradar/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "End-to-End-Tests (Playwright folgt spaeter)"
+}

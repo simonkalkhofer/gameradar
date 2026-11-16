@@ -1,0 +1,96 @@
+# GameRadar – Umsetzungsplan und verbindliche Entscheidungen
+
+Stand: 2026-11-16. Grundlage: SRS v0.04 (`docs/srs/SRS_GameRadar_v0.04.txt`).
+Diese Datei pflegt der Manager (Orchestrator). Subagents lesen sie, ändern sie aber nicht.
+
+## 1. Freigegebene Entscheidungen (gehen dem SRS vor)
+
+| Nr. | Thema | Entscheidung |
+|---|---|---|
+| E1 | Ranking bei Teamsportarten | Teamsportarten (Basketball, Fußball, Volleyball, Frisbee) zeigen nur das Level aus der geprüften Einstufungsanfrage. Kein Ergebnis, keine Gegner-Bewertung. Nur Admins ändern das Level. Weicht von FA-19 ab. |
+| E2 | Ranking bei Einzelsportarten | Einzelsportarten mit Level (Tischtennis u. ä.): Spiel 1 gegen 1 aus angenommener Einladung, danach Ergebnis, Bestätigung, gegenseitige Bewertung (+1 / ±0 / −1). Schach: 1 gegen 1 mit ELO. |
+| E3 | Sportart-Merkmal | Jede Sportart hat `scaleType` (`LEVEL` oder `ELO`) und `mode` (`SOLO` oder `TEAM`). Beides pflegt der Admin. Ergebnis/Bewertung nur bei `SOLO`. |
+| E4 | Zustimmung der Eltern | Vorerst Checkbox bei der Registrierung („Meine Eltern haben zugestimmt“). Pflicht, wenn `aktuelles Jahr − Geburtsjahr <= 14`. Architektur so, dass später ein E-Mail-Link ergänzt werden kann. |
+| E5 | Nicht eingestufte Personen | Bestätigte Spiele zählen für Historie/Statistik. Level-Bewertung bzw. ELO-Änderung nur, wenn beide Personen in der Sportart eingestuft sind. |
+| E6 | Strittig | Die Gegenseite kann das eingetragene Ergebnis bestätigen oder ein anderes angeben. Ein anderes Ergebnis setzt den Status „strittig“; strittige Spiele zählen nicht. |
+| E7 | Einstufung „anpassen“ | Admin wählt eine andere Stufe (Start immer Level 1) bzw. eine andere Start-ELO. Nach Ablehnung ist eine neue Anfrage möglich. |
+| E8 | Gäste | Gäste sehen Karte, fixe Orte und Events (Titel, Sportart, Zeit), aber keine Personen, Spielzeiten oder Wartelisten. |
+| E9 | Orte für Einzelsportarten | Import holt zusätzlich Tischtennis- und Schachtische aus OSM. |
+| E10 | Warteliste | Namen und Level sehen nur Personen, die selbst auf dieser Warteliste stehen; alle anderen Angemeldeten sehen nur die Anzahl. |
+| E11 | Auffällige Muster | Viele bestätigte Spiele desselben Paars in kurzer Zeit werden für Admins markiert, nicht automatisch gesperrt. Schwelle per Konfiguration. |
+| E12 | Zeiten | Speicherung als `timestamptz` (UTC), Anzeige in Europe/Vienna. |
+| E13 | ELO | Jede Person rechnet mit ihrem eigenen K-Faktor (32 für die ersten 30 Spiele, danach 16), Ergebnis auf ganze Zahl gerundet. Bereich 100–3000. |
+| E14 | Datenbank-Umgebung | Docker Desktop (installiert der Nutzer). Bis dahin nur Arbeiten ohne Datenbank. |
+| E15 | Kann-Kriterien | Werden nicht umgesetzt. Season Pass: Architektur offenhalten (zentrale Berechtigungsprüfung), keine Bezahllogik. |
+
+## 2. Architektur und Konventionen
+
+- Monorepo mit npm-Workspaces: `apps/web` (React + TS + Vite, PWA), `apps/api` (NestJS + TS), `packages/shared` (Typen, Prüfregeln, reine Ranking-Logik), `e2e` (Playwright), `scripts`, `docker`, `docs`.
+- Paketname der gemeinsamen Bibliothek: `@gameradar/shared`.
+- Oberfläche Deutsch. Code, Kommentare, Bezeichner, Tabellen- und Spaltennamen Englisch.
+- REST unter `/api/v1`, Swagger unter `/api/docs`. Socket.IO für Chat und Echtzeit.
+- Datenbank PostgreSQL + PostGIS über TypeORM, nur Migrationen (`synchronize: false`), Tabellen in `snake_case`.
+- Prüfregeln (SRS 4.2.5) als zod-Schemas in `@gameradar/shared`, im Frontend und Backend verwendet.
+- Stufen im Code: `BEGINNER`, `ADVANCED`, `VERY_GOOD`, `PRO` (Anzeige: Anfänger, Fortgeschritten, Sehr gut, Profi), je Level 1–10.
+- Auth: Access-JWT (kurzlebig, nur im Speicher), Refresh-Token als httpOnly-Cookie mit Rotation, in der DB nur als Hash.
+- Passwort-Hash: Argon2; falls Smart App Control das native Modul blockiert: `bcryptjs`.
+- Kachelquelle nur als Style-URL in der Konfiguration.
+- Animationen ausschließlich GSAP über `useGSAP`, nur `transform`/`opacity`, `prefers-reduced-motion` über `gsap.matchMedia`.
+- React-Bits-Komponenten nur über den Skill mit `--dest`, keine Installationen ohne Rückfrage.
+- Tests: Jest (API), Vitest (Web und Shared), Playwright (E2E, installierter Edge-Browser). TS-01 bis TS-11 müssen als Tests existieren.
+- Secrets nur in `.env` (nicht im Repo), Vorlage `.env.example`. Testzugangsdaten nur in Seed-/Beispieldateien.
+- Commits macht der Manager nach der Prüfung (Conventional Commits). Subagents committen nicht, außer es steht im Briefing.
+- Neue Pakete außerhalb der freigegebenen Liste nur nach Rückfrage beim Nutzer.
+
+### Freigegebene Pakete
+
+Backend: NestJS, TypeORM, `pg`, `zod`, `@nestjs/swagger`, `@nestjs/throttler`, `helmet`, `@nestjs/schedule`, `@nestjs/jwt`, `@nestjs/config`, `google-auth-library`, `nodemailer`, `web-push`, `sharp`, `socket.io`, `argon2` (Fallback `bcryptjs`), `cookie-parser`, `supertest`, Jest.
+Frontend: React, Vite, `vite-plugin-pwa`, `maplibre-gl`, `pmtiles`, `react-router`, `@tanstack/react-query`, Tailwind CSS, `lucide-react`, `gsap`, `@gsap/react`, `socket.io-client`, `zod`, Vitest, Testing Library.
+Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
+
+## 3. Phasen
+
+| Nr. | Task | Modell | Status |
+|---|---|---|---|
+| 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | offen |
+| 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | offen |
+| 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | offen |
+| 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | offen |
+| 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | offen |
+| 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | offen |
+| 1.3 | Schema, Migrationen, Seed | sonnet | offen (braucht Docker) |
+| 1.4 | Import OGD Wien / OSM, Bezirks- und Stadtgrenzen | sonnet | offen (braucht Docker) |
+| 2.1 | API Auth | opus + Review opus | offen |
+| 2.2 | API Profil, Foto, Konto löschen | sonnet | offen |
+| 2.3 | Web App-Rahmen, Design, Anmelde- und Profilseiten | sonnet | offen |
+| 2.4 | Web Onboarding | sonnet | offen |
+| 3.1 | API Orte, Filter, Gast-Sicht, Lieblingsplätze | sonnet | offen |
+| 3.2 | Web Karte, Filter, Liste, Lieblingsplätze | sonnet | offen |
+| 3.3 | PMTiles Wien, Kachelserver | sonnet | offen |
+| 4.1 | API Spielzeiten | sonnet | offen |
+| 4.2 | API Warteliste, Einladungen, vereinbartes Spiel | sonnet | offen |
+| 4.3 | Echtzeit-Gateway | opus | offen |
+| 4.4 | Web Bottom Sheet, Einladungsablauf, Meine Spiele | sonnet | offen |
+| 5.1 | API Chat, Blockieren, Melden | sonnet + Review opus | offen |
+| 5.2 | Web Chat | sonnet | offen |
+| 6.1 | API Events | sonnet | offen |
+| 6.2 | Web Events | sonnet | offen |
+| 7.1 | API Ergebnis | opus | offen |
+| 7.2 | API Ranking, Einstufung, Manipulationsschutz | opus | offen |
+| 7.3 | Review 7.1 + 7.2 | opus (zweiter Agent) | offen |
+| 7.4 | Web Ergebnis, Bewertung, Level-Anzeige | sonnet | offen |
+| 8.1 | API Admin | sonnet + Review opus | offen |
+| 8.2 | Web Admin | sonnet | offen |
+| 9.1 | Web Push, E-Mail-Fallback | sonnet | offen |
+| 9.2 | PWA, Cache | sonnet | offen |
+| 9.3 | Level-Filter, Orte vorschlagen, Statistik | sonnet | offen |
+| 10.1 | Playwright TS-01 bis TS-11 | sonnet | offen |
+| 10.2 | Abdeckung Geschäftslogik ≥ 70 % | sonnet | offen |
+| 10.3 | Sicherheitsprüfung OWASP | opus | offen |
+| 10.4 | Barrierefreiheit WCAG 2.1 AA | sonnet | offen |
+| 10.5 | Doku, FA-Matrix, Abschlussbericht | haiku | offen |
+
+## 4. Modell-Protokoll (für den Abschlussbericht)
+
+| Task | Modell | Ergebnis der Prüfung |
+|---|---|---|

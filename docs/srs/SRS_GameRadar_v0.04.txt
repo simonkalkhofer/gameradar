@@ -1,0 +1,472 @@
+Software Requirements Specification
+SRS
+GameRadar
+Dokument-Historie
+| Version | Status | Datum | Verantwortlicher | Änderungsgrund |
+| 0.01 | Entwurf | 16.11.2026 | S. Kalkhofer | Erstfassung aus Projektbeschreibung |
+| 0.02 | Entwurf | 16.11.2026 | S. Kalkhofer | Team, Plattform, Chat, Ranking, Monetarisierung ergänzt |
+| 0.03 | Entwurf | 16.11.2026 | S. Kalkhofer | Technologie-Stack, Rollenverteilung, Ranking (4 Stufen × 10 Levels), Schach-ELO ergänzt |
+| 0.04 | Entwurf | 16.11.2026 | S. Kalkhofer | Umstellung von nativer App auf Web-App (PWA) |
+
+
+Abkürzungen
+| Abkürzung | Bedeutung |
+| SRS | Software Requirements Specification |
+| FA | Funktionale Anforderung |
+| TS | Testszenario |
+| ELO | Wertungszahl für die Spielstärke im Schach |
+| DSGVO | Datenschutz-Grundverordnung |
+| DSG | Österreichisches Datenschutzgesetz |
+| OGD | Open Government Data (offene Verwaltungsdaten) |
+| OSM | OpenStreetMap |
+| API | Application Programming Interface |
+| PWA | Progressive Web App (installierbare Web-App) |
+| SPA | Single-Page-Application |
+| VAPID | Voluntary Application Server Identification (Standard für Web Push) |
+| WCAG | Web Content Accessibility Guidelines |
+| OAuth | Offener Standard für die Anmeldung über Drittanbieter (z. B. Google) |
+| CI/CD | Continuous Integration / Continuous Deployment |
+
+[Kopfzeile] 		
+Inhaltsverzeichnis
+[Verzeichnis1] 		1.	Einleitung	1
+[Verzeichnis2] 		1.1.	Zweck	1
+[Verzeichnis3] 		1.1.1.	Hintergründe und Ziele des Projekts	1
+[Verzeichnis3] 		1.1.2.	organisatorische Einbettung	1
+[Verzeichnis3] 		1.1.3.	technische, wirtschaftliche, organisatorische, ergonomische Ziele	1
+[Verzeichnis2] 		1.2.	Produktumfang	1
+[Verzeichnis3] 		1.2.1.	Muss-Kriterien	1
+[Verzeichnis3] 		1.2.2.	Soll-Kriterien	2
+[Verzeichnis3] 		1.2.3.	Kann-Kriterien	2
+[Verzeichnis3] 		1.2.4.	Abgrenzungs-Kriterien	2
+[Verzeichnis2] 		1.3.	Definitionen, Akronyme, Abkürzungen	2
+[Verzeichnis2] 		1.4.	Referenzen	2
+[Verzeichnis1] 		2.	Allgemeine Übersicht	3
+[Verzeichnis2] 		2.1.	Beschreibung der Ausgangssituation (Ist-Zustand)	3
+[Verzeichnis2] 		2.2.	Produkteinsatz	3
+[Verzeichnis3] 		2.2.1.	Anwendungsbereiche	3
+[Verzeichnis3] 		2.2.2.	Zielgruppen, Qualifikationsniveau	3
+[Verzeichnis3] 		2.2.3.	Betriebsbedingungen	3
+[Verzeichnis3] 		2.2.4.	allgemeine Restriktionen	3
+[Verzeichnis3] 		2.2.5.	Annahmen und Abhängigkeiten	3
+[Verzeichnis2] 		2.3.	Produktumfeld	3
+[Verzeichnis3] 		2.3.1.	Systemschnittstelle	3
+[Verzeichnis3] 		2.3.2.	Benutzerschnittstelle	4
+[Verzeichnis3] 		2.3.3.	Hardwareschnittstelle	4
+[Verzeichnis3] 		2.3.4.	Softwareschnittstelle	4
+[Verzeichnis3] 		2.3.5.	Kommunikationsschnittstelle	4
+[Verzeichnis3] 		2.3.6.	Speicherbeschränkungen	4
+[Verzeichnis3] 		2.3.7.	Operationen	4
+[Verzeichnis3] 		2.3.8.	Anpassung von standortspezifischen Anforderungen	4
+[Verzeichnis2] 		2.4.	Produktfunktionalität	4
+[Verzeichnis2] 		2.5.	Benutzercharakteristik	5
+[Verzeichnis2] 		2.6.	Randbedingungen	5
+[Verzeichnis2] 		2.7.	Annahmen und Abhängigkeiten	5
+[Verzeichnis2] 		2.8.	Verzögerungen	5
+[Verzeichnis1] 		3.	Funktionale Anforderungen	5
+[Verzeichnis1] 		4.	Nicht Funktionale Anforderungen	6
+[Verzeichnis2] 		4.1.	Anforderungen an die Datenhaltung	6
+[Verzeichnis3] 		4.1.1.	allgemeine Beschreibung der Daten	6
+[Verzeichnis3] 		4.1.2.	Archivierung	6
+[Verzeichnis2] 		4.2.	Anforderungen an die Benutzeroberfläche	7
+[Verzeichnis3] 		4.2.1.	allgemeine Anforderungen an die Oberfläche	7
+[Verzeichnis3] 		4.2.2.	Berechtigungen	7
+[Verzeichnis3] 		4.2.3.	individuelle Anpassung der Oberfläche	7
+[Verzeichnis3] 		4.2.4.	Bildschirmlayout	7
+[Verzeichnis3] 		4.2.5.	Prüfungen: feldbezogene und feldübergreifende	7
+[Verzeichnis3] 		4.2.6.	Drucklayout,Tastaturbelegung	7
+[Verzeichnis3] 		4.2.7.	Dialogstruktur, Dialogabläufe	7
+[Verzeichnis3] 		4.2.8.	Hilfesystem	8
+[Verzeichnis2] 		4.3.	Leistungsanforderungen	8
+[Verzeichnis3] 		4.3.1.	zeitbezogene oder umfangsbezogene Produktleistungen	8
+[Verzeichnis3] 		4.3.2.	Performance-Daten, Dialogantwortzeiten	8
+[Verzeichnis3] 		4.3.3.	Maximaler und durchschnittlicher Datenumfang bzw. Datendurchsatz	8
+[Verzeichnis3] 		4.3.4.	Genauigkeit von Berechnungen	8
+[Verzeichnis2] 		4.4.	Anforderung für Inbetriebnahme und Einsatz	8
+[Verzeichnis3] 		4.4.1.	Sicherheitsziele	8
+[Verzeichnis3] 		4.4.2.	Betriebssicherheit	8
+[Verzeichnis3] 		4.4.3.	Installationsprozedur	8
+[Verzeichnis3] 		4.4.4.	Pilot- bzw. Probebetrieb	9
+[Verzeichnis3] 		4.4.5.	Fehlerreaktion, Garantie, Service, »Wiederanlauf«	9
+[Verzeichnis3] 		4.4.6.	Schulungen	9
+[Verzeichnis2] 		4.5.	Qualitätsanforderungen	9
+[Verzeichnis3] 		4.5.1.	Qualitätsmerkmale	9
+[Verzeichnis3] 		4.5.2.	Qualitätssicherung	9
+[Verzeichnis3] 		4.5.3.	Qualitätsnachweis	9
+[Verzeichnis3] 		4.5.4.	Offenlegung der Qualitätskontrollpläne	9
+[Verzeichnis3] 		4.5.5.	Berichte, Protokolle zum Nachweis des Vorgehens gemäß der Qualitätskontrollpläne	9
+[Verzeichnis2] 		4.6.	Anforderung an die Entwicklung	9
+[Verzeichnis3] 		4.6.1.	Entwurfsrestriktionen	9
+[Verzeichnis3] 		4.6.2.	Entwicklungs-Umgebung	9
+[Verzeichnis3] 		4.6.3.	Projekt-Organisation	10
+[Verzeichnis3] 		4.6.4.	Projektplanung	10
+[Verzeichnis3] 		4.6.5.	Projektüberwachung	10
+[Verzeichnis3] 		4.6.6.	Projektsteuerung	10
+[Verzeichnis3] 		4.6.7.	Konfigurationsmanagement	10
+[Verzeichnis3] 		4.6.8.	Änderungsmanagement	10
+[Verzeichnis3] 		4.6.9.	Testanforderungen	10
+[Verzeichnis3] 		4.6.10.	Reviews, Refactoring	10
+[Verzeichnis1] 		5.	Anhang	11
+[Verzeichnis2] 		5.1.	Glossar, Akronyme und Abkürzungen	11
+[Verzeichnis2] 		5.2.	Datenkatalog	11
+[Verzeichnis2] 		5.3.	Dialogmasken	11
+[Verzeichnis2] 		5.4.	Druckmasken	11
+[Verzeichnis2] 		5.5.	Globale Testszenarien/Testfälle	11
+[Verzeichnis2] 		5.6.	Anzuwendende Dokumente	12
+[Verzeichnis2] 		5.7.	Dokumentationsanforderungen	12
+[Verzeichnis2] 		5.8.	Liste der Softwarelieferungen	12
+[Verzeichnis2] 		5.9.	Beistellungen durch den Auftraggeber	12
+[Verzeichnis2] 		5.10.	Projektorganigramm	12
+[Verzeichnis2] 		5.11.	Projektstrukturplan	12
+[Verzeichnis2] 		5.12.	Haupt-Termindaten	12
+[Verzeichnis1] 		6.	Index	12
+[Verzeichnis1] 		7.	Anhang	13
+[Verzeichnis2] 		7.1.	Glossar	13
+[berschrift1] Einleitung
+[berschrift2] Zweck
+[berschrift3] Hintergründe und Ziele des Projekts
+In Wien gibt es hunderte öffentlich zugängliche Sport- und Spielflächen – Ballspielkäfige („Käfige“), Fußball- und Basketballplätze, Tischtennistische, Schachtische in Parks und Wiesen für Frisbee oder Volleyball. Wer spontan spielen möchte, weiß aber meist nicht, ob und wann dort andere Spielerinnen und Spieler anzutreffen sind, und für Mannschaftssportarten fehlen oft die Mitspielenden.
+Ziel des Projekts „GameRadar“ ist eine Web-App, mit der man Spielorte für beliebige Sportarten und Spiele in Wien findet, sieht, wer wann dort spielen will, und sich mit anderen zum gemeinsamen Spielen verabredet. Neben fixen Orten (z. B. Basketball- und Fußballplätze) können Nutzerinnen und Nutzer selbst Events erstellen, etwa eine Frisbee-Runde auf der Donauinsel. Ein von der Community getragenes Ranking sorgt dafür, dass sich Gegner mit ähnlicher Spielstärke finden.
+[berschrift3] organisatorische Einbettung
+Das Projekt wird im Rahmen der Lehrveranstaltung „Software Development“ an der FH Campus Wien von einem Studierendenteam umgesetzt: Simon Kalkhofer, Kajetan Karl Spörk und Tim Göttinger. Die FH stellt weder Ressourcen bereit noch macht sie inhaltliche oder technische Vorgaben; Auftraggeber im Sinne dieses Dokuments ist das Projektteam selbst.
+[berschrift3] technische, wirtschaftliche, organisatorische, ergonomische Ziele
+Technische Ziele: eine kartenbasierte Web-App (Progressive Web App), die im Browser auf Smartphone, Tablet und PC läuft und ohne App Store auskommt, mit Echtzeit-Übersicht über geplante Spielzeiten je Ort, Chat und Ranking, die mit vielen Orten, Sportarten und Nutzenden skaliert.
+Wirtschaftliche Ziele: In der ersten Phase ist die Web-App kostenlos, um möglichst viele Nutzende zu gewinnen und dauerhaft zu binden. Sobald eine ausreichend große Community besteht, wird ein kostenpflichtiger Season Pass eingeführt. Der Betrieb soll bis dahin mit minimalen Kosten (freie Kartendaten von OpenStreetMap, kostengünstiges Hosting) möglich sein.
+Organisatorische Ziele: Spielorte werden einmalig aus öffentlichen Daten übernommen und von der Community gepflegt, damit kein dauerhafter Redaktionsaufwand entsteht. Das Ranking wird von den Spielenden selbst getragen.
+Ergonomische Ziele: Ein Spiel soll in wenigen Schritten gefunden bzw. angekündigt werden können (Ziel: „Ich will heute um 18 Uhr hier spielen“ in höchstens drei Klicks); die Web-App ist nach dem Mobile-First-Prinzip für die Nutzung unterwegs am Smartphone optimiert.
+[berschrift2] Produktumfang
+[berschrift3] Muss-Kriterien
+[Aufzhlungszeichen] Karte von Wien (OpenStreetMap) mit allen fixen Spielorten (Basketballplätze, Fußball-/Bolzplätze bzw. Ballspielkäfige) und nutzererstellten Events.
+[Aufzhlungszeichen] Filtern der Orte nach Sportart bzw. Spiel (z. B. Basketball, Fußball, Schach, Frisbee, Tischtennis, Volleyball).
+[Aufzhlungszeichen] Registrierung und Anmeldung mit E-Mail oder Google-Konto; Benutzerprofil.
+[Aufzhlungszeichen] Spielzeit ankündigen: An einem Ort angeben, wann man spielen will (Datum, Uhrzeit, optional Dauer).
+[Aufzhlungszeichen] Ortsdetailansicht: Beim Tippen auf einen Ort sieht man, wer wann dort spielen will.
+[Aufzhlungszeichen] Ort als Lieblingsplatz markieren und die eigenen Lieblingsplätze in einer Liste sehen.
+[Aufzhlungszeichen] Warteliste je Ort und Sportart: eintragen, dass man spielen will; andere Personen auf der Warteliste sehen und zum gemeinsamen Spielen einladen.
+[Aufzhlungszeichen] Einladungen annehmen oder ablehnen.
+[Aufzhlungszeichen] Chat zwischen den Beteiligten, um Zeit und Ort abzustimmen.
+[Aufzhlungszeichen] Eigene Events erstellen (Ort, Sportart, Zeit, maximale Teilnehmerzahl, Beschreibung).
+[Aufzhlungszeichen] Ergebnis nach dem Spiel: Beide Seiten bestätigen, wer gewonnen hat.
+[Aufzhlungszeichen] Ranking je Sportart: vier Stufen (Anfänger, Fortgeschritten, Sehr gut, Profi) mit jeweils 10 Levels; beim Start Einstufungsanfrage mit Begründung, die geprüft wird; danach +1, ±0 oder −1 durch die Bewertung der Gegner nach jedem bestätigten Spiel. Bei Schach wird stattdessen eine ELO-Zahl aus Siegen und Niederlagen berechnet.
+[berschrift3] Soll-Kriterien
+[Aufzhlungszeichen] Web-Push-Benachrichtigungen (z. B. neue Einladung, neue Chatnachricht, jemand will zur gleichen Zeit am Lieblingsplatz spielen, Ergebnis bestätigen).
+[Aufzhlungszeichen] Filtern der Warteliste nach Rang bzw. Level, um passende Gegner zu finden.
+[Aufzhlungszeichen] Neue fixe Spielorte vorschlagen (mit Prüfung durch Administration).
+[Aufzhlungszeichen] Melden von unangemessenen Inhalten, Nutzenden oder falschen Ergebnissen.
+[Aufzhlungszeichen] Spielhistorie und Statistik im Profil (Spiele, Siege, Niederlagen, Verlauf des Levels).
+[berschrift3] Kann-Kriterien
+[Aufzhlungszeichen] Season Pass als kostenpflichtiges Zusatzangebot (siehe Wirtschaftliche Ziele); die Inhalte werden zu einem späteren Zeitpunkt festgelegt.
+[Aufzhlungszeichen] Bewertungen und Fotos von Spielorten (Zustand, Beleuchtung, Belag).
+[Aufzhlungszeichen] Wetteranzeige für den geplanten Spielzeitpunkt.
+[Aufzhlungszeichen] Freundesliste bzw. feste Gruppen und Teams.
+[Aufzhlungszeichen] Automatischer Matchmaking-Vorschlag auf Basis von Level, Ort und Zeit.
+[Aufzhlungszeichen] Mehrsprachigkeit (Deutsch/Englisch).
+[berschrift3] Abgrenzungs-Kriterien
+[Aufzhlungszeichen] Keine Buchung oder Reservierung kostenpflichtiger Sportstätten.
+[Aufzhlungszeichen] Keine Bezahlfunktion in der ersten Version; der Season Pass folgt in einer späteren Ausbaustufe.
+[Aufzhlungszeichen] Keine Organisation von Ligen oder Turnieren.
+[Aufzhlungszeichen] Keine Anbindung an offizielle Ratingsysteme (z. B. FIDE); das Ranking ist ein app-internes Community-Ranking.
+[Aufzhlungszeichen] Keine native App für Android oder iOS in der ersten Version; GameRadar ist eine Web-App, die sich als PWA auf dem Startbildschirm ablegen lässt.
+[Aufzhlungszeichen] Kein Einsatz außerhalb Wiens in der ersten Version.
+[Aufzhlungszeichen] Keine Haftung für die Verfügbarkeit oder den Zustand der Spielorte.
+[berschrift2] Definitionen, Akronyme, Abkürzungen
+Siehe Anhang „Glossar, Akronyme und Abkürzungen“ sowie die Abkürzungstabelle am Dokumentanfang.
+[berschrift2] Referenzen
+[Aufzhlungszeichen] Open Government Data Wien (data.wien.gv.at) – Datensätze zu Sport- und Spielflächen als Quelle für fixe Spielorte.
+[Aufzhlungszeichen] OpenStreetMap (openstreetmap.org) als Kartengrundlage; Nutzung gemäß Open Database License (ODbL) und Tile Usage Policy.
+[Aufzhlungszeichen] Datenschutz-Grundverordnung (DSGVO), Verordnung (EU) 2016/679, und österreichisches Datenschutzgesetz (DSG).
+[Aufzhlungszeichen] Web Content Accessibility Guidelines (WCAG) 2.1 als Grundlage für die Barrierefreiheit.
+[berschrift1] Allgemeine Übersicht
+[berschrift2] Beschreibung der Ausgangssituation (Ist-Zustand)
+Heute verabreden sich Spielende über private Chatgruppen (WhatsApp, Instagram), Mundpropaganda oder gehen auf gut Glück zu einem Platz. Wer neu in einem Bezirk ist oder keine feste Gruppe hat, findet schwer Mitspielende, besonders für Mannschaftssportarten oder für Gegner gleicher Spielstärke (z. B. Schach). Informationen zu öffentlichen Plätzen sind auf verschiedene Quellen verteilt (Stadt Wien, Karten-Apps), enthalten aber keine Angaben dazu, wer wann spielt, und es gibt keine verlässliche Einschätzung, wie gut jemand spielt. Ein zentrales, sportartübergreifendes Werkzeug dafür fehlt.
+[berschrift2] Produkteinsatz
+[berschrift3] Anwendungsbereiche
+Freizeitsport und Freizeitspiele im öffentlichen Raum in Wien: Spielorte finden, Spielzeiten ankündigen, Mitspielende und passende Gegner finden, spontane oder geplante Treffen organisieren und die eigene Spielstärke vergleichen.
+[berschrift3] Zielgruppen, Qualifikationsniveau
+Sportbegeisterte Jugendliche und Erwachsene in Wien, die in der Freizeit spielen wollen – vom Gelegenheitsspieler bis zum ambitionierten Hobbysportler. Es gibt kein Mindestalter. Es werden nur übliche Kenntnisse im Umgang mit Smartphone und Browser vorausgesetzt.
+Administratorinnen und Administratoren pflegen Spielorte und moderieren Inhalte; sie benötigen keine technischen Spezialkenntnisse.
+[berschrift3] Betriebsbedingungen
+Die Web-App wird überwiegend am Smartphone unterwegs und im Freien genutzt, oft mit mobilem Internet. Das Backend soll rund um die Uhr erreichbar sein, mit Spitzenlast am Nachmittag, Abend und am Wochenende sowie in der warmen Jahreszeit.
+[berschrift3] allgemeine Restriktionen
+[Aufzhlungszeichen] Einhaltung der DSGVO und des DSG (personenbezogene Daten, Standortdaten, Chatnachrichten).
+[Aufzhlungszeichen] Da es kein Mindestalter gibt: Für Personen unter 14 Jahren ist nach § 4 Abs. 4 DSG die Zustimmung der Eltern erforderlich; dies ist bei der Registrierung zu berücksichtigen.
+[Aufzhlungszeichen] Nutzung von Karten- und Ortsdaten nur gemäß deren Lizenzen (ODbL bei OpenStreetMap, CC BY 4.0 bei OGD Wien); die öffentlichen OSM-Kachelserver dürfen nicht für eine Anwendung mit hoher Last genutzt werden, daher werden die Kartenkacheln vorerst auf einem eigenen Server bereitgestellt.
+[Aufzhlungszeichen] Unterstützung der gängigen aktuellen Browser; Web-Push auf iPhones ist erst ab iOS 16.4 und nur nach „Zum Home-Bildschirm hinzufügen“ möglich.
+[Aufzhlungszeichen] Die Abgabe dieses Dokuments erfolgt am 01.12.2026.
+[berschrift3] Annahmen und Abhängigkeiten
+Es wird angenommen, dass öffentliche Daten zu Sport- und Spielflächen in Wien verfügbar und maschinenlesbar sind und dass genügend Nutzende in einem Gebiet aktiv sind, damit Wartelisten, Spielzeiten und das Ranking aussagekräftig sind.
+[berschrift2] Produktumfeld
+[berschrift3] Systemschnittstelle
+Das System besteht aus einer Web-App (Single-Page-Application, als PWA installierbar) und einem Backend mit REST-API, Echtzeitverbindung für den Chat und einer Datenbank. Externe Systeme sind der Kartendienst (OpenStreetMap-Kacheln), die Datenquelle für Spielorte, Google als Anmeldeanbieter sowie die Push-Dienste der Browser (Web Push).
+[berschrift3] Benutzerschnittstelle
+Grafische Oberfläche mit Kartenansicht als Startseite, Listen- und Filteransicht, Ortsdetailseite (Spielzeiten, Warteliste, Lieblingsplatz-Button), Chat, Event-Erstellung, Einladungen, Ergebnisbestätigung, Ranking und Profil. Details siehe „Anforderungen an die Benutzeroberfläche“.
+[berschrift3] Hardwareschnittstelle
+Keine spezielle Hardware. Genutzt werden Smartphone, Tablet oder PC mit aktuellem Browser; optional der Standort des Geräts (Geolocation-API des Browsers) für „Orte in meiner Nähe“ sowie Push-Benachrichtigungen.
+[berschrift3] Softwareschnittstelle
+[Aufzhlungszeichen] Kartendarstellung mit MapLibre auf Basis von OpenStreetMap-Vektorkacheln. Die Kacheln werden vorerst als PMTiles-Datei (Ausschnitt Wien, Protomaps) vom eigenen Server ausgeliefert. Ein Wechsel zu einem Anbieter wie MapTiler oder Stadia Maps erfordert nur eine andere Style-URL in der Konfiguration.
+[Aufzhlungszeichen] Import der Spielorte aus OGD Wien (GeoJSON/WFS) bzw. OpenStreetMap.
+[Aufzhlungszeichen] Google Sign-In (OAuth 2.0) für die Anmeldung mit Google-Konto.
+[Aufzhlungszeichen] Push-Benachrichtigungen über den Web-Push-Standard (VAPID) mit einem Service Worker – ohne externen Anbieter und kostenlos.
+[Aufzhlungszeichen] Datenbank PostgreSQL mit der Geo-Erweiterung PostGIS.
+[Aufzhlungszeichen] Optional: Wetter-API (Kann-Kriterium); später ein Zahlungsanbieter (z. B. Stripe) für den Season Pass.
+[berschrift3] Kommunikationsschnittstelle
+Die Kommunikation zwischen Browser und Server erfolgt ausschließlich verschlüsselt über HTTPS (JSON/REST). Chatnachrichten sowie Aktualisierungen von Spielzeiten und Einladungen werden in Echtzeit über WebSockets übertragen. Benachrichtigungen werden per Web Push versendet.
+[berschrift3] Speicherbeschränkungen
+Keine besonderen Beschränkungen. Profilbilder werden in der Größe begrenzt (max. 5 MB, serverseitig verkleinert). Ein Service Worker speichert die App-Dateien, Kartenausschnitte und zuletzt geladene Orte im Browser-Cache, damit die Web-App schnell startet und bei schlechtem Empfang nutzbar bleibt.
+[berschrift3] Operationen
+Regelmäßige Datensicherung der Datenbank, periodischer Abgleich der Spielorte mit der öffentlichen Datenquelle, Moderation gemeldeter Inhalte und strittiger Ergebnisse durch Administratoren und automatisches Entfernen abgelaufener Spielzeiten und Wartelisteneinträge.
+[berschrift3] Anpassung von standortspezifischen Anforderungen
+Die erste Version ist auf Wien beschränkt (Bezirke 1–23). Die Datenstruktur ist so ausgelegt, dass weitere Städte später ergänzt werden können. Sportarten werden als konfigurierbare Liste gepflegt und sind nicht fest im Code verankert.
+[berschrift2] Produktfunktionalität
+[Aufzhlungszeichen] Spielorte entdecken: Karte und Liste, Filter nach Sportart, Bezirk und Entfernung.
+[Aufzhlungszeichen] Ortsdetails: Infos zum Ort, angekündigte Spielzeiten (wer, wann, welche Sportart), Warteliste.
+[Aufzhlungszeichen] Spielzeit ankündigen und wieder zurückziehen.
+[Aufzhlungszeichen] Lieblingsplätze verwalten.
+[Aufzhlungszeichen] Warteliste: eintragen, Mitspielende sehen, einladen, Einladungen beantworten.
+[Aufzhlungszeichen] Chat zur Abstimmung von Zeit und Ort.
+[Aufzhlungszeichen] Events erstellen, bearbeiten, absagen und daran teilnehmen.
+[Aufzhlungszeichen] Ergebnis nach dem Spiel gemeinsam bestätigen.
+[Aufzhlungszeichen] Ranking: Einstufung beim Start, Hoch- und Herabstufung durch Gegner.
+[Aufzhlungszeichen] Profil mit Level je Sportart und Spielhistorie.
+[Aufzhlungszeichen] Administration: Orte und Sportarten pflegen, Meldungen und strittige Ergebnisse bearbeiten.
+[berschrift2] Benutzercharakteristik
+[Aufzhlungszeichen] Gast (nicht angemeldet): sieht nur die Karte und die Spielorte, aber keine Spielzeiten, keine Wartelisten und keine anderen Nutzenden; keine Interaktion.
+[Aufzhlungszeichen] Registrierte Nutzende: alle Spielfunktionen, Chat, Ranking, Profil, Lieblingsplätze, Events.
+[Aufzhlungszeichen] Event-Ersteller/in: registrierte Person, die ein Event verwaltet (bearbeiten, absagen, Teilnehmende sehen).
+[Aufzhlungszeichen] Administrator/in: Pflege der Stammdaten (Orte, Sportarten), Prüfung der Einstufungsanfragen, Moderation von Meldungen, Chats und strittigen Ergebnissen.
+[berschrift2] Randbedingungen
+Rechtliche Rahmenbedingungen (DSGVO, DSG, Jugendschutz, Lizenzen der Kartendaten, Barrierefreiheit), begrenztes Budget und begrenzte Projektzeit im Rahmen des Studiums. Die FH macht keine technischen Vorgaben; das Team wählt den Technologie-Stack selbst.
+[berschrift2] Annahmen und Abhängigkeiten
+[Aufzhlungszeichen] Die Daten der Stadt Wien bzw. von OpenStreetMap zu Spiel- und Sportflächen bleiben frei verfügbar.
+[Aufzhlungszeichen] Ein Kachel-Anbieter für OpenStreetMap-Karten ist im benötigten Umfang kostenlos oder günstig nutzbar.
+[Aufzhlungszeichen] Nutzende machen ehrliche Angaben zu Spielzeiten und Ergebnissen; Missbrauch wird durch die beidseitige Bestätigung und Meldefunktion begrenzt.
+[Aufzhlungszeichen] Die Zielgruppe nutzt aktuelle Browser, die PWA-Funktionen (Service Worker, Web Push, Geolocation) unterstützen.
+[berschrift2] Verzögerungen
+Mögliche Verzögerungen entstehen durch Probleme beim Import bzw. bei der Qualität der Ortsdaten, Unterschiede zwischen Browsern (insbesondere Safari auf iOS), Änderungen der Anforderungen während des Semesters, Prüfungsphasen im Team und Abhängigkeiten von externen Diensten (Karten, Push, Google-Anmeldung). Puffer werden in der Projektplanung eingeplant.
+[berschrift1] Funktionale Anforderungen
+FA-01 Registrierung und Anmeldung: Nutzende können sich mit E-Mail und Passwort oder mit ihrem Google-Konto registrieren und anmelden, sich abmelden und ihr Passwort zurücksetzen. Bei Personen unter 14 Jahren wird die Zustimmung der Eltern eingeholt.
+FA-02 Kartenansicht: Die Web-App zeigt alle Spielorte und aktiven Events auf einer OpenStreetMap-Karte von Wien mit Symbolen je Sportart an.
+FA-03 Filter und Suche: Nutzende können nach Sportart, Bezirk, Entfernung zum eigenen Standort und Zeitraum filtern sowie nach Ortsnamen suchen.
+FA-04 Fixe Spielorte: Basketball- und Fußballplätze (Bolzplätze, Ballspielkäfige) sind als fixe Orte mit Adresse und Koordinaten hinterlegt und können nicht von normalen Nutzenden gelöscht werden.
+FA-05 Ortsdetailansicht: Beim Tippen auf einen Ort werden Name, Adresse, Sportarten, Ausstattung und eine Zeitleiste angezeigt, wer wann dort spielen will (Nickname, Sportart, Uhrzeit, Level). Diese Angaben sind nur für angemeldete Nutzende sichtbar.
+FA-06 Spielzeit ankündigen: Angemeldete Nutzende können an einem Ort angeben, wann sie spielen wollen (Datum, Startzeit, voraussichtliche Dauer, Sportart). Die Ankündigung kann bearbeitet und zurückgezogen werden; vergangene Ankündigungen verfallen automatisch.
+FA-07 Teilnahme an angekündigter Spielzeit: Andere Nutzende können sich einer angekündigten Spielzeit anschließen („Ich bin auch dabei“).
+FA-08 Lieblingsplatz: Nutzende können einen Ort als Lieblingsplatz markieren und die Markierung wieder entfernen. Lieblingsplätze werden in einer eigenen Liste angezeigt.
+FA-09 Warteliste beitreten: Nutzende können sich an einem Ort für eine Sportart auf die Warteliste setzen („Ich will hier spielen“), optional mit bevorzugtem Zeitraum.
+FA-10 Warteliste einsehen: Nutzende auf der Warteliste sehen andere Wartende desselben Orts und derselben Sportart inklusive Level.
+FA-11 Einladen: Nutzende können andere Wartende zu einem gemeinsamen Spiel mit Zeit- und Ortsvorschlag einladen.
+FA-12 Einladung beantworten: Eingeladene können annehmen oder ablehnen. Bei Annahme entsteht ein vereinbartes Spiel, das in der Ortsdetailansicht erscheint, und ein gemeinsamer Chat wird geöffnet.
+FA-13 Chat: Beteiligte eines vereinbarten Spiels oder Events können sich per Chat über Zeit und Ort abstimmen. Nachrichten werden in Echtzeit zugestellt; Nutzende können andere blockieren und Nachrichten melden.
+FA-14 Event erstellen: Nutzende können eigene Events an beliebigen Orten erstellen (z. B. Frisbee im Park) mit Titel, Sportart, Ort (Kartenpunkt), Datum, Uhrzeit, maximaler Teilnehmerzahl und Beschreibung.
+FA-15 Event verwalten: Ersteller/innen können Events bearbeiten und absagen; Teilnehmende werden darüber informiert.
+FA-16 Event beitreten: Nutzende können einem Event beitreten oder austreten, solange Plätze frei sind.
+FA-17 Ergebnis bestätigen: Nach einem Spiel trägt eine Seite ein, wer gewonnen hat (bzw. Unentschieden). Die Gegenseite muss das Ergebnis bestätigen. Erst ein von beiden bestätigtes Ergebnis zählt für Statistik und Ranking. Bei widersprüchlichen Angaben wird das Spiel als strittig markiert und kann gemeldet werden.
+FA-18 Einstufung: Beim ersten Spielen einer Sportart stellt man eine Einstufungsanfrage für eine Stufe (Anfänger, Fortgeschritten, Sehr gut oder Profi; bei Schach für eine Start-ELO) und begründet diese (z. B. „spiele seit 5 Jahren im Verein“). Die Anfrage wird von einem Administrator geprüft und angenommen, angepasst oder abgelehnt. Nach der Annahme startet die Person in Level 1 der genehmigten Stufe. Bis zur Prüfung kann die Person schon spielen und wird als „nicht eingestuft“ angezeigt.
+FA-19 Hoch- und Herabstufung: Jede Sportart außer Schach hat vier Stufen – Anfänger, Fortgeschritten, Sehr gut und Profi – mit jeweils 10 Levels (insgesamt 40 Ränge). Nach jedem bestätigten Spiel bewerten sich die Gegner gegenseitig: „zu niedrig eingestuft“ ergibt +1 Level, „richtig eingestuft“ ±0 und „zu hoch eingestuft“ −1 Level. Wer in Level 10 einer Stufe +1 erhält, steigt in Level 1 der nächsten Stufe auf (z. B. Anfänger 10 → Fortgeschritten 1). Wer in Level 1 einer Stufe −1 erhält, steigt in Level 10 der darunterliegenden Stufe ab. Die Grenzen sind Anfänger 1 (unterster Rang) und Profi 10 (höchster Rang). Jede Änderung wird mit Spiel und Bewertung protokolliert.
+FA-20 Schach-ELO: Bei Schach wird die Spielstärke als ELO-Zahl geführt. Der Startwert kommt aus der geprüften Einstufungsanfrage. Danach wird die ELO nach jedem bestätigten Spiel nach der ELO-Formel aus Sieg, Unentschieden oder Niederlage und der ELO des Gegners neu berechnet (K-Faktor 32 für die ersten 30 Spiele, danach 16). Bei Schach gibt es keine Level-Bewertung durch den Gegner.
+FA-21 Profil: Nutzende pflegen Nickname, optional Foto, Bezirk, bevorzugte Sportarten und eine Kurzbeschreibung. Das Profil zeigt das Level je Sportart sowie die Spielhistorie.
+FA-22 Benachrichtigungen: Die Web-App benachrichtigt per Web Push (nach Zustimmung im Browser) bzw. per E-Mail bei neuen Einladungen, Chatnachrichten, Änderungen an Events, ausstehenden Ergebnisbestätigungen und neuen Spielzeiten an Lieblingsplätzen.
+FA-23 Melden: Nutzende können Personen, Chatnachrichten, Events und strittige Ergebnisse melden.
+FA-24 Administration: Administratoren können Orte und Sportarten anlegen, bearbeiten und deaktivieren, Meldungen und strittige Ergebnisse bearbeiten und Nutzende sperren.
+FA-25 Konto löschen: Nutzende können ihr Konto samt personenbezogenen Daten in den Einstellungen löschen (DSGVO).
+[berschrift1] Nicht Funktionale Anforderungen
+[berschrift2] Anforderungen an die Datenhaltung
+[berschrift3] allgemeine Beschreibung der Daten
+Wesentliche Datenobjekte: Nutzer/in (Nickname, E-Mail, Anmeldeart, Profilangaben), Sportart, Level je Nutzer und Sportart, Einstufungsanfrage, Spielort (Name, Typ fix/Event, Koordinaten, Adresse, Bezirk, Sportarten), Spielzeit-Ankündigung, Wartelisteneintrag, Einladung, Spiel mit Ergebnis und Bestätigung, Level-Bewertung, Chat und Nachricht, Event, Teilnahme, Lieblingsplatz und Meldung. Details siehe Datenkatalog im Anhang.
+[berschrift3] Archivierung
+Abgelaufene Spielzeiten, Wartelisteneinträge und Events werden nach 30 Tagen gelöscht. Spielergebnisse und Level-Bewertungen bleiben für das Ranking erhalten. Chatnachrichten werden 90 Tage nach dem Spiel gelöscht. Gelöschte Konten werden inklusive personenbezogener Daten entfernt; ihre Ergebnisse bleiben anonymisiert erhalten. Tägliche Backups werden 14 Tage aufbewahrt.
+[berschrift2] Anforderungen an die Benutzeroberfläche
+[berschrift3] allgemeine Anforderungen an die Oberfläche
+Moderne, übersichtliche Oberfläche nach dem Mobile-First-Prinzip, responsiv für Smartphone, Tablet und Desktop. Einheitliche Symbole und Farben je Sportart. Barrierearm nach WCAG 2.1 Stufe AA: ausreichende Kontraste, skalierbare Schrift, vollständige Bedienbarkeit per Tastatur und Unterstützung von Screenreadern. Sprache: Deutsch.
+[berschrift3] Berechtigungen
+[Aufzhlungszeichen] Gast: Karte und Orte ansehen.
+[Aufzhlungszeichen] Registrierte Nutzende: Spielzeiten, Wartelisten, Einladungen, Chat, Events, Ergebnisse, Ranking, Lieblingsplätze, eigenes Profil.
+[Aufzhlungszeichen] Event-Ersteller/in: zusätzlich Bearbeiten und Absagen der eigenen Events.
+[Aufzhlungszeichen] Administrator/in: Verwaltung von Orten, Sportarten, Einstufungsanfragen, Meldungen, strittigen Ergebnissen und Nutzenden.
+Browser-Berechtigungen (Standort, Benachrichtigungen) werden erst bei Bedarf und mit Begründung abgefragt.
+[berschrift3] individuelle Anpassung der Oberfläche
+Nutzende können Lieblingssportarten als Standardfilter festlegen, Benachrichtigungen einzeln ein- und ausschalten und optional den Dunkelmodus nutzen (folgt der Systemeinstellung).
+[berschrift3] Bildschirmlayout
+Startbildschirm mit Vollbildkarte und Filterleiste oben; Ortsdetails als ausklappbares Panel (Bottom Sheet) mit Reitern „Spielzeiten“, „Warteliste“ und „Info“; untere Navigationsleiste mit Karte, Meine Spiele, Chats, Lieblingsplätze und Profil. Die Mockups werden nach Abgabe des SRS erstellt.
+[berschrift3] Prüfungen: feldbezogene und feldübergreifende
+[Aufzhlungszeichen] E-Mail-Format gültig und eindeutig; Passwort mit mindestens 8 Zeichen.
+[Aufzhlungszeichen] Nickname eindeutig, 3–20 Zeichen.
+[Aufzhlungszeichen] Spielzeit und Event liegen in der Zukunft; Endzeit liegt nach der Startzeit.
+[Aufzhlungszeichen] Schach-ELO als ganze Zahl im Bereich 100–3000.
+[Aufzhlungszeichen] Stufe ist eine von Anfänger, Fortgeschritten, Sehr gut, Profi; Level innerhalb der Stufe ist eine ganze Zahl von 1 bis 10; Änderungen nur in Schritten von +1, ±0 oder −1.
+[Aufzhlungszeichen] Einstufungsanfrage nur mit Begründung (mindestens 20 Zeichen).
+[Aufzhlungszeichen] Ergebnis kann erst nach dem Spielbeginn eingetragen werden und nur von Beteiligten.
+[Aufzhlungszeichen] Pro Spiel und Gegner nur eine Level-Bewertung.
+[Aufzhlungszeichen] Maximale Teilnehmerzahl ≥ 2.
+[Aufzhlungszeichen] Eine Person kann sich nicht doppelt zur selben Zeit am selben Ort eintragen.
+[Aufzhlungszeichen] Event-Orte müssen innerhalb der Wiener Stadtgrenze liegen.
+[berschrift3] Drucklayout,Tastaturbelegung
+Es ist kein Druck vorgesehen. Die Web-App ist am Smartphone per Touch und am PC vollständig per Tastatur bedienbar (Tab-Reihenfolge, Enter zum Bestätigen, Esc zum Schließen von Dialogen).
+[berschrift3] Dialogstruktur, Dialogabläufe
+Ablauf „Spielen ankündigen“: Karte → Ort antippen → Ortsdetails → „Ich will hier spielen“ → Zeit wählen → Bestätigen → Ankündigung erscheint in der Zeitleiste.
+Ablauf „Mitspielende finden“: Ort → Reiter „Warteliste“ → „Auf Warteliste setzen“ → Liste der Wartenden → Person einladen → Zeitvorschlag → Einladung senden → Gegenüber nimmt an → Chat öffnet sich → Details abstimmen.
+Ablauf „Nach dem Spiel“: Benachrichtigung „Wer hat gewonnen?“ → Ergebnis eintragen → Gegner bestätigt → Level des Gegners bewerten (zu hoch / passend / zu niedrig); bei Schach wird stattdessen die ELO automatisch neu berechnet.
+Ablauf „Einstufung prüfen“ (Administration): Liste offener Einstufungsanfragen → Anfrage mit Begründung öffnen → annehmen, Level anpassen oder ablehnen → Person wird benachrichtigt.
+Ablauf „Event erstellen“: „+“-Button → Sportart → Ort auf Karte wählen → Datum/Uhrzeit/Teilnehmerzahl → Veröffentlichen.
+[berschrift3] Hilfesystem
+Kurze Einführung beim ersten Start (Onboarding in 3–4 Schritten, inklusive Erklärung des Rankings), Hinweistexte direkt bei Eingabefeldern und eine FAQ-Seite in der Web-App.
+[berschrift2] Leistungsanforderungen
+[berschrift3] zeitbezogene oder umfangsbezogene Produktleistungen
+Die Web-App bildet alle öffentlichen Ballspielplätze und Basketballplätze Wiens aus der gewählten Datenquelle ab und unterstützt mindestens 1.000 gleichzeitig aktive Nutzende.
+[berschrift3] Performance-Daten, Dialogantwortzeiten
+[Aufzhlungszeichen] Erster Aufruf bis zur Karte mit Spielorten: < 3 Sekunden über mobiles Netz (4G); bei weiteren Aufrufen dank Cache < 1,5 Sekunden.
+[Aufzhlungszeichen] Antwortzeit für Standardaktionen (Ankündigen, Eintragen, Einladen, Bestätigen): < 1 Sekunde.
+[Aufzhlungszeichen] Chatnachrichten werden innerhalb von 2 Sekunden zugestellt.
+[Aufzhlungszeichen] Neue Ankündigungen und Einladungen sind bei anderen Nutzenden innerhalb von 10 Sekunden sichtbar.
+[berschrift3] Maximaler und durchschnittlicher Datenumfang bzw. Datendurchsatz
+Annahme für die erste Version: ca. 5.000 registrierte Nutzende, durchschnittlich 500 Ankündigungen und 5.000 Chatnachrichten pro Tag, Spitzenlast 50 Anfragen pro Sekunde. Da das Ziel möglichst viele Nutzende sind, muss das Backend horizontal skalierbar sein.
+[berschrift3] Genauigkeit von Berechnungen
+Entfernungen werden auf 100 m genau angezeigt. Zeiten werden in der Zeitzone Europe/Vienna (inklusive Sommerzeit) gespeichert und angezeigt. Level- und ELO-Berechnungen erfolgen ganzzahlig und nachvollziehbar (jede Änderung wird mit Spiel und Bewertung protokolliert).
+[berschrift2] Anforderung für Inbetriebnahme und Einsatz
+[berschrift3] Sicherheitsziele
+[Aufzhlungszeichen] Verschlüsselte Übertragung (HTTPS/TLS), auch für den Chat.
+[Aufzhlungszeichen] Passwörter nur als sicherer Hash (z. B. bcrypt/Argon2); Google-Anmeldung über OAuth 2.0.
+[Aufzhlungszeichen] Schutz vor gängigen Angriffen (OWASP Top 10 und OWASP Mobile Top 10).
+[Aufzhlungszeichen] Datensparsamkeit: Der genaue Standort wird nicht gespeichert, öffentlich sichtbar ist nur der Nickname, nicht der Klarname oder die E-Mail.
+[Aufzhlungszeichen] Schutz Minderjähriger: Blockieren und Melden im Chat, Moderation gemeldeter Inhalte.
+[Aufzhlungszeichen] Manipulationsschutz für das Ranking: beidseitige Ergebnisbestätigung, nur eine Bewertung pro Spiel, Erkennung auffälliger Muster (z. B. immer dieselben zwei Konten).
+[Aufzhlungszeichen] Rate-Limiting gegen Spam bei Einladungen, Chat und Events.
+[berschrift3] Betriebssicherheit
+Angestrebte Verfügbarkeit des Backends von 99 % (außer geplanten Wartungen). Tägliche Backups und Monitoring mit Fehlerprotokollierung im Frontend und Backend.
+[berschrift3] Installationsprozedur
+Keine Installation nötig: Die Web-App wird über ihre Adresse im Browser aufgerufen und kann optional als PWA über „Zum Startbildschirm hinzufügen“ wie eine App abgelegt werden. Updates sind sofort für alle verfügbar. Frontend und Backend laufen vorerst auf einem eigenen Server in Docker-Containern (Docker Compose: Webserver, API, Datenbank, Kachelserver) und werden automatisiert über GitHub Actions bereitgestellt. Durch die Container kann alles ohne Umbau zu einem Cloud-Anbieter umziehen.
+[berschrift3] Pilot- bzw. Probebetrieb
+Vor dem Livegang gibt es eine geschlossene Testphase auf einer eigenen Test-Adresse (Staging) mit einer kleinen Gruppe, z. B. Studierenden der FH, in ausgewählten Bezirken, um Funktionen, Ranking und Bedienbarkeit zu prüfen.
+[berschrift3] Fehlerreaktion, Garantie, Service, »Wiederanlauf«
+Verständliche Fehlermeldungen für Nutzende, keine Datenverluste bei Verbindungsabbrüchen (Aktionen und Chatnachrichten werden zwischengespeichert und erneut gesendet). Nach einem Ausfall wird aus dem letzten Backup wiederhergestellt. Fehler werden über ein Issue-Tracking erfasst. Eine Garantie wird im Rahmen des Studienprojekts nicht übernommen.
+[berschrift3] Schulungen
+Für Nutzende sind keine Schulungen nötig (selbsterklärende Oberfläche, Onboarding). Administratoren erhalten eine kurze schriftliche Anleitung.
+[berschrift2] Qualitätsanforderungen
+[berschrift3] Qualitätsmerkmale
+Benutzbarkeit, Zuverlässigkeit, Performance, Sicherheit und Datenschutz, Fairness des Rankings, Wartbarkeit (erweiterbar um neue Sportarten und Städte) sowie Portabilität (die jeweils zwei aktuellen Hauptversionen von Chrome, Firefox, Safari und Edge, auf Smartphone und Desktop).
+[berschrift3] Qualitätssicherung
+Code-Reviews über Pull Requests, automatisierte Tests in der CI-Pipeline, einheitliche Code-Konventionen (Linter/Formatter) und Usability-Tests mit Personen aus der Zielgruppe.
+[berschrift3] Qualitätsnachweis
+Testprotokolle der automatisierten Tests, Testabdeckung von mindestens 70 % für die Geschäftslogik (insbesondere Ranking und Ergebnisbestätigung) sowie ein Abnahmetest gegen die Muss-Kriterien dieses Dokuments.
+[berschrift3] Offenlegung der Qualitätskontrollpläne
+Teststrategie und Testfälle werden im Projekt-Repository dokumentiert und sind für das gesamte Team und die Betreuung einsehbar.
+[berschrift3] Berichte, Protokolle zum Nachweis des Vorgehens gemäß der Qualitätskontrollpläne
+CI-Berichte je Build, Review-Kommentare in den Pull Requests, Sprint-Review-Protokolle und ein abschließender Testbericht.
+[berschrift2] Anforderung an die Entwicklung
+[berschrift3] Entwurfsrestriktionen
+Client-Server-Architektur mit klarer Trennung von Web-Frontend (Single-Page-Application), REST-/WebSocket-API und Datenbank; Nutzung freier bzw. kostenloser Bibliotheken und Dienste. Die Architektur wird so gestaltet, dass der Season Pass später ohne Umbau ergänzt werden kann. Externe Dienste (Kartenkacheln, Hosting) werden nur über Konfiguration angebunden, damit ein Anbieterwechsel ohne Codeänderung möglich ist. Es werden nur kostenlose Werkzeuge und Open-Source-Bibliotheken eingesetzt. Es gibt keine Vorgaben der FH.
+[berschrift3] Entwicklungs-Umgebung
+Alle gewählten Werkzeuge sind kostenlos bzw. Open Source:
+[Aufzhlungszeichen] Frontend: React mit TypeScript und Vite; Karte mit MapLibre GL JS; PWA-Funktionen (Service Worker, Installierbarkeit) über vite-plugin-pwa.
+[Aufzhlungszeichen] Einheitliche Sprache: Frontend und Backend nutzen beide TypeScript, Datentypen können gemeinsam verwendet werden.
+[Aufzhlungszeichen] Backend: Node.js mit TypeScript und NestJS (REST-API), Socket.IO für Chat und Echtzeit-Updates.
+[Aufzhlungszeichen] Datenbank: PostgreSQL mit PostGIS für Geo-Abfragen (z. B. „Orte im Umkreis von 2 km“).
+[Aufzhlungszeichen] Kartenkacheln: OpenStreetMap-Daten als PMTiles (Protomaps), ausgeliefert vom eigenen Server.
+[Aufzhlungszeichen] Push: Web Push (VAPID) über einen Service Worker, kostenlos und ohne externen Anbieter.
+[Aufzhlungszeichen] Betrieb: Docker und Docker Compose; CI/CD mit GitHub Actions.
+[Aufzhlungszeichen] Werkzeuge: Git und GitHub, VS Code, Entwicklerwerkzeuge der Browser.
+[berschrift3] Projekt-Organisation
+Projektteam: Simon Kalkhofer, Kajetan Karl Spörk und Tim Göttinger, im Rahmen der Lehrveranstaltung „Software Development“. Jede Person übernimmt zwei Rollen:
+[Aufzhlungszeichen] Kajetan Karl Spörk – Projektleitung / Scrum Master: Planung, Meetings, Termine, Kommunikation mit der Lehrveranstaltung.
+[Aufzhlungszeichen] Kajetan Karl Spörk – Backend-Entwicklung: API, Datenbank, Chat, Ranking-Logik, Server.
+[Aufzhlungszeichen] Tim Göttinger – Product Owner / Requirements: Anforderungen, Backlog, dieses SRS.
+[Aufzhlungszeichen] Tim Göttinger – Qualitätssicherung / Test: Teststrategie, Tests, Abnahme und Veröffentlichung.
+[Aufzhlungszeichen] Simon Kalkhofer – UX/UI-Design: Mockups, Bedienkonzept, Design der Web-App.
+[Aufzhlungszeichen] Simon Kalkhofer – Frontend-Entwicklung: Web-App mit React und TypeScript.
+[berschrift3] Projektplanung
+Agiles Vorgehen in Sprints von 2 Wochen mit priorisiertem Backlog (Muss- vor Soll- vor Kann-Kriterien). Meilensteine siehe „Haupt-Termindaten“.
+[berschrift3] Projektüberwachung
+Fortschrittskontrolle über ein Kanban- bzw. Scrum-Board (z. B. GitHub Projects), regelmäßige Team-Meetings und Burndown.
+[berschrift3] Projektsteuerung
+Repriorisierung des Backlogs im Sprint-Planning; bei Verzug werden Soll- und Kann-Kriterien zurückgestellt, damit die Muss-Kriterien gesichert sind.
+[berschrift3] Konfigurationsmanagement
+Git mit Feature-Branches und geschütztem Hauptzweig; Konfiguration und Secrets über Umgebungsvariablen, nicht im Repository; Versionierung der Releases nach Semantic Versioning.
+[berschrift3] Änderungsmanagement
+Änderungen an Anforderungen werden als Issue erfasst, im Team bewertet (Aufwand, Auswirkung) und nach Freigabe in dieses Dokument übernommen (neue Version in der Dokument-Historie).
+[berschrift3] Testanforderungen
+Unit-Tests für die Geschäftslogik (z. B. Einladungsstatus, Zeitprüfungen, Ergebnisbestätigung, Level- und ELO-Berechnung), Integrationstests für API und Chat, UI-Tests der Hauptabläufe (Spielzeit ankündigen, Warteliste/Einladung/Chat, Ergebnis bestätigen, Event erstellen) als End-to-End-Tests im Browser (z. B. mit Playwright) und manuelle Tests auf echten Smartphones (Android/Chrome und iPhone/Safari) sowie am Desktop.
+[berschrift3] Reviews, Refactoring
+Jeder Pull Request wird von mindestens einer anderen Person geprüft. Refactoring wird regelmäßig im Sprint eingeplant, um technische Schulden gering zu halten.
+[berschrift1] Anhang
+[berschrift2] Glossar, Akronyme und Abkürzungen
+Siehe Abschnitt „Glossar“ am Ende des Dokuments.
+[berschrift2] Datenkatalog
+[Aufzhlungszeichen] Nutzer: id, nickname, email, anmeldeart (E-Mail/Google), passwort_hash, geburtsjahr, eltern_zustimmung, bezirk, beschreibung, foto_url, rolle, erstellt_am
+[Aufzhlungszeichen] Sportart: id, name, symbol, skala_typ (ELO oder Level)
+[Aufzhlungszeichen] Level: nutzer_id, sportart_id, stufe (Anfänger/Fortgeschritten/Sehr gut/Profi), level (1–10) bzw. elo, anzahl_spiele, aktualisiert_am
+[Aufzhlungszeichen] Level_Aenderung: id, nutzer_id, sportart_id, spiel_id, alt, neu, grund
+[Aufzhlungszeichen] Einstufungsanfrage: id, nutzer_id, sportart_id, gewuenschte_stufe bzw. start_elo, begruendung, status (offen/angenommen/angepasst/abgelehnt), geprueft_von, erstellt_am
+[Aufzhlungszeichen] Spielort: id, name, typ (fix/event), lat, lng, adresse, bezirk, quelle, aktiv
+[Aufzhlungszeichen] Spielort_Sportart: spielort_id, sportart_id
+[Aufzhlungszeichen] Spielzeit: id, nutzer_id, spielort_id, sportart_id, start, ende
+[Aufzhlungszeichen] Wartelisteneintrag: id, nutzer_id, spielort_id, sportart_id, bevorzugter_zeitraum, erstellt_am
+[Aufzhlungszeichen] Einladung: id, von_nutzer_id, an_nutzer_id, spielort_id, sportart_id, vorgeschlagene_zeit, status
+[Aufzhlungszeichen] Spiel: id, spielort_id, sportart_id, zeit, gewinner_id, eingetragen_von, bestaetigt_von, status (offen/bestätigt/strittig)
+[Aufzhlungszeichen] Level_Bewertung: spiel_id, bewerter_id, bewerteter_id, urteil (zu hoch/passend/zu niedrig)
+[Aufzhlungszeichen] Chat: id, spiel_id oder event_id; Nachricht: id, chat_id, absender_id, text, gesendet_am
+[Aufzhlungszeichen] Event: id, ersteller_id, spielort_id, sportart_id, titel, beschreibung, start, ende, max_teilnehmer, status
+[Aufzhlungszeichen] Teilnahme: event_id, nutzer_id
+[Aufzhlungszeichen] Lieblingsplatz: nutzer_id, spielort_id
+[Aufzhlungszeichen] Meldung: id, melder_id, ziel_typ, ziel_id, grund, status
+[berschrift2] Dialogmasken
+Die Dialogmasken (Karte, Ortsdetails, Warteliste, Einladung, Chat, Ergebnisbestätigung, Ranking, Event erstellen, Profil) werden nach Abgabe des SRS erstellt und in einer späteren Version dieses Dokuments ergänzt.
+[berschrift2] Druckmasken
+Nicht zutreffend (kein Druck vorgesehen).
+[berschrift2] Globale Testszenarien/Testfälle
+[Aufzhlungszeichen] TS-01: Registrierung und Anmeldung mit E-Mail sowie mit Google-Konto; ungültige Daten werden abgelehnt.
+[Aufzhlungszeichen] TS-02: Basketballplatz auf der Karte finden (Filter Basketball) und Details öffnen; als Gast sind keine Spielzeiten sichtbar.
+[Aufzhlungszeichen] TS-03: Spielzeit ankündigen; eine zweite Person sieht die Ankündigung in der Ortsdetailansicht.
+[Aufzhlungszeichen] TS-04: Ort als Lieblingsplatz markieren und wieder entfernen.
+[Aufzhlungszeichen] TS-05: Zwei Personen auf der Warteliste; Person A lädt Person B ein, B nimmt an, der Chat öffnet sich und Nachrichten kommen in Echtzeit an.
+[Aufzhlungszeichen] TS-06: Nach dem Spiel trägt A „A gewinnt“ ein, B bestätigt; das Ergebnis erscheint in beiden Profilen.
+[Aufzhlungszeichen] TS-07: A und B tragen widersprüchliche Ergebnisse ein; das Spiel wird als strittig markiert und zählt nicht für das Ranking.
+[Aufzhlungszeichen] TS-08: Einstufungsanfrage ohne Begründung kann nicht abgeschickt werden; mit Begründung landet sie beim Administrator, der sie annimmt.
+[Aufzhlungszeichen] TS-09: Person in Fortgeschritten 5 erhält „zu niedrig eingestuft“ → Fortgeschritten 6; danach „richtig eingestuft“ → bleibt 6; danach „zu hoch eingestuft“ → Fortgeschritten 5. Anfänger 10 mit „zu niedrig“ → Fortgeschritten 1; Fortgeschritten 1 mit „zu hoch“ → Anfänger 10. Bei Profi 10 führt „zu niedrig“ und bei Anfänger 1 „zu hoch“ zu keiner Änderung.
+[Aufzhlungszeichen] TS-09a: Schach: Person mit ELO 1500 gewinnt gegen ELO 1500 (K = 32) → neue ELO 1516; der Gegner fällt auf 1484.
+[Aufzhlungszeichen] TS-10: Frisbee-Event erstellen, dritte Person tritt bei, Event wird abgesagt, Teilnehmende erhalten eine Web-Push-Benachrichtigung.
+[Aufzhlungszeichen] TS-11: Spielzeit in der Vergangenheit wird abgelehnt.
+[berschrift2] Anzuwendende Dokumente
+DSGVO, DSG, Nutzungsbedingungen der Kartendaten (OpenStreetMap ODbL und Tile Usage Policy, OGD Wien CC BY 4.0) sowie WCAG 2.1.
+[berschrift2] Dokumentationsanforderungen
+README mit Installations- und Startanleitung, API-Dokumentation (z. B. OpenAPI/Swagger), Architekturübersicht, Beschreibung der Ranking-Logik, Benutzerhilfe/FAQ, Datenschutzerklärung und dieses SRS.
+[berschrift2] Liste der Softwarelieferungen
+Quellcode im Git-Repository, lauffähige Web-App unter einer öffentlichen Adresse (zusätzlich Test-Adresse/Staging), Backend mit Datenbankschema und Importskript für die Spielorte, Testberichte und Dokumentation.
+[berschrift2] Beistellungen durch den Auftraggeber
+Keine. Die FH stellt keine Ressourcen bereit; der Server wird vom Team betrieben. Hinweis zu Kosten: Da keine App Stores nötig sind, fallen außer dem eigenen Server keine Kosten an; optional eine eigene Domain (ca. 10–15 € pro Jahr).
+[berschrift2] Projektorganigramm
+Projektteam GameRadar (LV „Software Development“, FH Campus Wien): Simon Kalkhofer, Kajetan Karl Spörk, Tim Göttinger.
+[Aufzhlungszeichen] Projektleitung / Scrum Master: Kajetan Karl Spörk
+[Aufzhlungszeichen] Product Owner / Requirements: Tim Göttinger
+[Aufzhlungszeichen] UX/UI-Design und Frontend-Entwicklung: Simon Kalkhofer
+[Aufzhlungszeichen] Backend-Entwicklung: Kajetan Karl Spörk
+[Aufzhlungszeichen] Qualitätssicherung / Test: Tim Göttinger
+[berschrift2] Projektstrukturplan
+[Aufzhlungszeichen] 1 Projektmanagement (Planung, Meetings, Dokumentation)
+[Aufzhlungszeichen] 2 Anforderungen und Design (SRS, Mockups, Datenmodell, Architektur)
+[Aufzhlungszeichen] 3 Backend (API, Datenbank, Import der Spielorte, Authentifizierung, Chat, Ranking-Logik)
+[Aufzhlungszeichen] 4 Frontend / Web-App (Karte, Ortsdetails, Warteliste/Einladungen, Chat, Ergebnis und Ranking, Events, Profil)
+[Aufzhlungszeichen] 5 Test und Qualitätssicherung
+[Aufzhlungszeichen] 6 Veröffentlichung (Deployment) und Abschlusspräsentation
+[berschrift2] Haupt-Termindaten
+[Aufzhlungszeichen] 01.12.2026: Abgabe des SRS
+[Aufzhlungszeichen] Danach: Erstellung der Mockups/Dialogmasken
+[berschrift1] Index
+Wird bei Bedarf über die Word-Indexfunktion erzeugt.
+[berschrift1] 
+Anhang
+[berschrift2] Glossar
+[Aufzhlungszeichen] Spielort: Ort, an dem gespielt werden kann; entweder fix (z. B. Basketballplatz) oder durch ein Event definiert.
+[Aufzhlungszeichen] Fixer Spielort: dauerhaft hinterlegter, öffentlicher Platz (Bolzplatz/Ballspielkäfig, Basketballplatz u. a.).
+[Aufzhlungszeichen] Event: von Nutzenden erstelltes, zeitlich begrenztes Spieltreffen an einem frei gewählten Ort (z. B. Frisbee im Park).
+[Aufzhlungszeichen] Spielzeit (Ankündigung): Angabe einer Person, wann sie an einem Ort spielen will.
+[Aufzhlungszeichen] Warteliste: Liste der Personen, die an einem Ort eine bestimmte Sportart spielen wollen und Mitspielende suchen.
+[Aufzhlungszeichen] Einladung: Anfrage an eine Person auf der Warteliste, gemeinsam zu einer bestimmten Zeit zu spielen.
+[Aufzhlungszeichen] Lieblingsplatz: von einer Person markierter Spielort für schnellen Zugriff und Benachrichtigungen.
+[Aufzhlungszeichen] Stufe: grobe Spielstärke je Sportart – Anfänger, Fortgeschritten, Sehr gut oder Profi.
+[Aufzhlungszeichen] Level: feine Einordnung innerhalb einer Stufe von 1 bis 10; bei Schach wird stattdessen die ELO verwendet.
+[Aufzhlungszeichen] Einstufungsanfrage: Antrag auf ein Startlevel mit Begründung beim ersten Spielen einer Sportart.
+[Aufzhlungszeichen] Level-Bewertung: Einschätzung eines Gegners nach dem Spiel, ob das Level zu hoch, passend oder zu niedrig ist.
+[Aufzhlungszeichen] Ergebnisbestätigung: beidseitige Bestätigung, wer ein Spiel gewonnen hat.
+[Aufzhlungszeichen] ELO: Wertungszahl für die Spielstärke im Schach.
+[Aufzhlungszeichen] Season Pass: geplantes, zeitlich begrenztes Bezahlangebot mit Zusatzfunktionen.
+[Aufzhlungszeichen] Ballspielkäfig („Käfig“): in Wien übliche, eingezäunte Ballspielfläche.

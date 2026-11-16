@@ -1,0 +1,65 @@
+# GameRadar
+
+Sprache: Deutsch (Oberfläche, Doku). Code, Kommentare, Bezeichner: Englisch.
+
+**Verbindliche Entscheidungen: `docs/PLAN.md`** (Entscheidungen E1–E15, Architektur, freigegebene Pakete, Phasen). Diese Datei nicht ändern, wenn nicht ausdrücklich beauftragt. Anforderungen: `docs/srs/SRS_GameRadar_v0.04.txt`.
+
+## Kurzbeschreibung
+
+Web-App (PWA): Spielorte in Wien finden und sich zum Spielen verabreden. Stand: nur Gerüst, keine Fachfunktionen.
+
+## Stack
+
+- Monorepo mit npm-Workspaces (Node 24, npm 11)
+- `apps/web`: React 19 + TypeScript + Vite + Tailwind CSS 4, Tests mit Vitest + Testing Library
+- `apps/api`: NestJS 12 (ESM, ohne Datenbank), `@nestjs/config`, Präfix `/api/v1`, Tests mit Jest (ESM-Modus)
+- `packages/shared` (`@gameradar/shared`): Typen, zod-Schemas, reine Logik; Dual-Build (ESM + CJS) mit `tsc`, Tests mit Vitest
+- `e2e`: Platzhalter, Playwright folgt in Task 10.1
+- Werkzeuge: TypeScript 6, ESLint (Flat Config, typescript-eslint), Prettier
+
+## Ordnerstruktur
+
+```
+apps/api        NestJS-API
+apps/web        React-Web-App
+packages/shared Gemeinsame Bibliothek (@gameradar/shared)
+e2e             End-to-End-Tests (Platzhalter)
+scripts         Hilfsskripte (exFAT-Installationshilfe)
+docs            PLAN.md, srs/
+.claude         launch.json (Dev-Server web, api)
+```
+
+## Befehle (im Projektordner)
+
+- `npm install` (auf Laufwerk G: = exFAT ohne Symlinks stattdessen `npm run install:exfat`, siehe unten)
+- `npm run dev` startet alle Dev-Server (Web 5173, API 3000; Vite proxyt `/api` nach `localhost:3000`)
+- `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, `npm run format` laufen über alle Workspaces
+- `typecheck` und `test` bauen vorher `@gameradar/shared` (`npm run build:shared`)
+- Einzelner Workspace: `npm run <skript> -w @gameradar/web` (bzw. `api`, `shared`)
+
+### exFAT-Besonderheit (Laufwerk G:)
+
+G: ist exFAT und unterstützt keine Symlinks/Junctions, die npm-Workspaces brauchen. `npm run install:exfat` lädt
+`scripts/exfat-symlink-shim.cjs` vor, das Workspace-Links durch Kopien ersetzt. Die Kopie von `@gameradar/shared`
+unter `node_modules/@gameradar/shared` wird bei jedem `build` von `@gameradar/shared` aktualisiert. Auch bei weiteren
+`npm install -w ...`-Aufrufen `NODE_OPTIONS="--require <absoluter Pfad>/scripts/exfat-symlink-shim.cjs"` setzen.
+Auf NTFS/Linux genügt `npm install`.
+
+## Konventionen (Kurzfassung aus PLAN.md Abschnitt 2)
+
+- REST unter `/api/v1`, Swagger unter `/api/docs`, Socket.IO für Chat/Echtzeit
+- PostgreSQL + PostGIS über TypeORM, nur Migrationen (`synchronize: false`), Tabellen in `snake_case`
+- Prüfregeln (SRS 4.2.5) als zod-Schemas in `@gameradar/shared`, in Web und API genutzt
+- Level-Stufen im Code: `BEGINNER`, `ADVANCED`, `VERY_GOOD`, `PRO`, je Level 1–10
+- Auth: kurzlebiges Access-JWT nur im Speicher, Refresh-Token als httpOnly-Cookie mit Rotation (nur Hash in DB); Passwort-Hash Argon2 (Fallback `bcryptjs`)
+- Kachelquelle nur als Style-URL in der Konfiguration
+- Animationen nur mit GSAP über `useGSAP`, nur `transform`/`opacity`, `prefers-reduced-motion` via `gsap.matchMedia`
+- React-Bits-Komponenten nur über den Skill mit `--dest`
+- Tests: Jest (API), Vitest (Web, Shared), Playwright (E2E); TS-01 bis TS-11 müssen als Tests existieren
+- Secrets nur in `.env` (nicht im Repo), Vorlage `.env.example`
+- Conventional Commits; Commits macht der Manager nach der Prüfung
+- Neue Pakete außerhalb der freigegebenen Liste nur nach Rückfrage beim Nutzer
+
+## graphify
+
+Der Wissensgraph liegt (sobald erzeugt, Task 0.4) in `graphify-out/` und ist versioniert. Bei Codebase-Fragen zuerst dort nachsehen.
