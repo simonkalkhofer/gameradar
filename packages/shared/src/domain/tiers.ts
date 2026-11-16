@@ -1,14 +1,14 @@
 /** Skill tiers for level-based sports (E2, PLAN.md section 2). Ordered from lowest to highest. */
-export const TIERS = ['BEGINNER', 'ADVANCED', 'VERY_GOOD', 'PRO'] as const;
+export const TIERS = Object.freeze(['BEGINNER', 'ADVANCED', 'VERY_GOOD', 'PRO'] as const);
 export type Tier = (typeof TIERS)[number];
 
 /** German display labels for each tier. */
-export const TIER_LABELS_DE: Record<Tier, string> = {
+export const TIER_LABELS_DE: Readonly<Record<Tier, string>> = Object.freeze({
   BEGINNER: 'Anfänger',
   ADVANCED: 'Fortgeschritten',
   VERY_GOOD: 'Sehr gut',
   PRO: 'Profi',
-};
+});
 
 /** Lowest and highest level inside a tier. */
 export const LEVEL_MIN = 1;

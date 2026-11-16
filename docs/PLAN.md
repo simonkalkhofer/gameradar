@@ -21,6 +21,7 @@ Diese Datei pflegt der Manager (Orchestrator). Subagents lesen sie, ändern sie 
 | E12 | Zeiten | Speicherung als `timestamptz` (UTC), Anzeige in Europe/Vienna. |
 | E13 | ELO | Jede Person rechnet mit ihrem eigenen K-Faktor (32 für die ersten 30 Spiele, danach 16), Ergebnis auf ganze Zahl gerundet. Bereich 100–3000. |
 | E14 | Datenbank-Umgebung | Docker Desktop (installiert der Nutzer). Bis dahin nur Arbeiten ohne Datenbank. |
+| E16 | K-Faktor-Zähler (Annahme des Managers, Bestätigung des Nutzers offen) | Für „die ersten 30 Spiele“ zählen nur ELO-gewertete Spiele einer Person in der Sportart (bestätigt, beide eingestuft), auch wenn die Änderung bei 100/3000 gekappt wurde. Bei einer vom Admin neu vergebenen Start-ELO läuft der Zähler weiter. |
 | E15 | Kann-Kriterien | Werden nicht umgesetzt. Season Pass: Architektur offenhalten (zentrale Berechtigungsprüfung), keine Bezahllogik. |
 
 ## 2. Architektur und Konventionen
@@ -56,8 +57,8 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | erledigt (alles läuft) |
 | 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | offen |
 | 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | erledigt |
-| 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | offen |
-| 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | offen |
+| 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | erledigt (41c33c6) |
+| 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | erledigt |
 | 1.3 | Schema, Migrationen, Seed | sonnet | offen (braucht Docker) |
 | 1.4 | Import OGD Wien / OSM, Bezirks- und Stadtgrenzen | sonnet | offen (braucht Docker) |
 | 2.1 | API Auth | opus + Review opus | offen |
@@ -97,8 +98,12 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 0.1 | sonnet | Lint, Typecheck, Build, Tests (3 Suiten) vom Manager selbst ausgeführt: grün. Commit d887441. |
 | 0.2 | haiku | Manager hat alle vier Probeskripte selbst erneut ausgeführt: argon2, sharp, bcryptjs, Playwright mit Edge laufen. Entscheidung: Argon2, sharp, Edge-Kanal. |
 | 0.4 | haiku (2 Agents) | Eintrag in `G:\Claude\CLAUDE.md` per Grep geprüft. Graph: 353 Knoten, 417 Kanten, Testabfrage vom Manager ausgeführt. |
+| 1.1 | sonnet | Manager: Lint, Typecheck, Build, Format, 105 Tests grün, 100 % Zeilen; drei Schemas gelesen. |
+| 1.2 | opus (Autor) + opus (Review) | Review: 101 Mio. ELO-Fälle und 240 Level-Fälle gegen unabhängige Referenz ohne Abweichung; 0 kritisch, 3 mittel, 5 niedrig. Auflagen 1–6 nachgebessert. Manager: 319 Tests grün, Befunde 1, 4, 5 nachgestellt und als behoben bestätigt, TS-09/TS-09a einzeln grün. |
 
 ## 5. Befunde aus der Umsetzung (für alle Subagents verbindlich)
+
+- **Ranking im Backend:** Pflichten stehen in `docs/ranking-logik.md` („Pflichten des Backends“). Nie eigene Level-/ELO-Rechnung schreiben, immer `@gameradar/shared` (`determineRatingEligibility`, `applyLevelVerdict`, `rateEloGame`).
 
 - **graphify:** `graphify.exe` wird blockiert. Abfrage im Projektordner mit `G:\Claude\Tools\graphify-venv\Scripts\python.exe -m graphify query "<Frage>" --budget 1500`. Vor dem Lesen vieler Dateien zuerst den Graph fragen.
 - **Playwright:** nur `chromium.launch({ channel: 'msedge' })`, keine Browser herunterladen.

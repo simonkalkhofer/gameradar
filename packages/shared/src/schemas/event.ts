@@ -5,7 +5,12 @@ import { uuidSchema } from './primitives.js';
 import { isoDateSchema } from './time.js';
 
 /** Rough bounding box of Vienna. The exact city border is checked later by the backend (PostGIS). */
-export const VIENNA_BOUNDS = { latMin: 48.1, latMax: 48.33, lngMin: 16.17, lngMax: 16.58 } as const;
+export const VIENNA_BOUNDS = Object.freeze({
+  latMin: 48.1,
+  latMax: 48.33,
+  lngMin: 16.17,
+  lngMax: 16.58,
+} as const);
 
 export const EVENT_TITLE_MIN = 3;
 export const EVENT_TITLE_MAX = 80;

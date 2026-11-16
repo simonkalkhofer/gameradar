@@ -4,6 +4,7 @@ export * from './domain/tiers.js';
 export * from './domain/enums.js';
 export * from './domain/districts.js';
 export * from './domain/sports.js';
+export * from './domain/ranking/index.js';
 
 export * from './utils/clock.js';
 export * from './utils/consent.js';
