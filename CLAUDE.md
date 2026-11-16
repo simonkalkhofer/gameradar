@@ -25,6 +25,9 @@ apps/web        React-Web-App
 packages/shared Gemeinsame Bibliothek (@gameradar/shared)
 e2e             End-to-End-Tests (Platzhalter)
 scripts         Hilfsskripte (exFAT-Installationshilfe)
+docker          Dockerfiles (api, web), nginx-Konfigurationen (web, tiles), db/init (SQL)
+data/tiles      PMTiles-Datei für den Kachelserver (nicht versioniert)
+.github         Workflows: ci.yml (Prüfungen + Image-Build), deploy.yml (manuell, GHCR + SSH)
 docs            PLAN.md, srs/
 .claude         launch.json (Dev-Server web, api)
 ```
@@ -35,6 +38,7 @@ docs            PLAN.md, srs/
 - `npm run dev` startet alle Dev-Server (Web 5173, API 3000; Vite proxyt `/api` nach `localhost:3000`)
 - `npm run lint`, `npm run typecheck`, `npm run build`, `npm test`, `npm run format` laufen über alle Workspaces
 - `typecheck` und `test` bauen vorher `@gameradar/shared` (`npm run build:shared`)
+- Docker (Kontext = Repo-Root): `docker compose up -d --build` (Produktion, Port `WEB_PORT`, Standard 8080); `docker compose -f docker-compose.dev.yml up -d` (db 5432, Kacheln 8081, Mailpit 1025/8025, nur 127.0.0.1). In Containern `npm ci`, nicht das exFAT-Skript
 - Einzelner Workspace: `npm run <skript> -w @gameradar/web` (bzw. `api`, `shared`)
 
 ### exFAT-Besonderheit (Laufwerk G:)

@@ -55,7 +55,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 |---|---|---|---|
 | 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | erledigt (d887441) |
 | 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | erledigt (alles läuft) |
-| 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | offen |
+| 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | geschrieben und statisch geprüft; Test mit Docker OFFEN (Prüfliste unten) |
 | 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | erledigt |
 | 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | erledigt (41c33c6) |
 | 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | erledigt |
@@ -100,6 +100,18 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 | 0.4 | haiku (2 Agents) | Eintrag in `G:\Claude\CLAUDE.md` per Grep geprüft. Graph: 353 Knoten, 417 Kanten, Testabfrage vom Manager ausgeführt. |
 | 1.1 | sonnet | Manager: Lint, Typecheck, Build, Format, 105 Tests grün, 100 % Zeilen; drei Schemas gelesen. |
 | 1.2 | opus (Autor) + opus (Review) | Review: 101 Mio. ELO-Fälle und 240 Level-Fälle gegen unabhängige Referenz ohne Abweichung; 0 kritisch, 3 mittel, 5 niedrig. Auflagen 1–6 nachgebessert. Manager: 319 Tests grün, Befunde 1, 4, 5 nachgestellt und als behoben bestätigt, TS-09/TS-09a einzeln grün. |
+| 0.3 | sonnet | Manager: YAML lädt, nur `web` veröffentlicht einen Port, `db` nur im Netz `backend`, alle Compose-Variablen in `.env.example`, kein Klartext-Secret, Format grün; Compose-Datei und API-Dockerfile gelesen. NICHT geprüft (kein Docker): Image-Tags, Builds, nginx-Start, Healthchecks, Workflows auf GitHub. |
+
+### Offene Prüfliste für 0.3, sobald Docker installiert ist
+
+1. `cp .env.example .env`, dann `docker compose config -q` und `docker compose -f docker-compose.dev.yml config -q`
+2. Image-Tags ziehen: `postgis/postgis:17-3.5`, `nginxinc/nginx-unprivileged:stable-alpine`, `axllent/mailpit:v1.27`, `node:24-slim`
+3. `docker build -f docker/api/Dockerfile -t gameradar-api .` und `docker build -f docker/web/Dockerfile -t gameradar-web .`
+4. `docker run --rm gameradar-web nginx -t`
+5. `docker compose up -d --build`, `docker compose ps` (alle healthy), `curl -i http://localhost:8080/api/v1/health`, `\dx` in der DB (postgis, citext)
+6. Header, SPA-Fallback, Range-Anfrage an `/tiles/`, Rechte auf `/data/uploads`
+
+Offene Folgepunkte aus 0.3: `trust proxy`, `helmet`, `cookie-parser`, Cookie `secure` (Task 2.1); Migrationen im Produktions-Image (Task 1.3); `UPLOAD_DIR` auswerten (Task 2.2); CSP festlegen (Task 10.3).
 
 ## 5. Befunde aus der Umsetzung (für alle Subagents verbindlich)
 

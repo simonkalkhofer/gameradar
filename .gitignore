@@ -8,6 +8,12 @@ coverage/
 *.log
 *.pmtiles
 
+# Lokale Daten (Kacheln: PMTiles-Datei kommt separat), nur der Ordner bleibt
+/data/*
+!/data/tiles/
+/data/tiles/*
+!/data/tiles/.gitkeep
+
 # Playwright
 playwright-report/
 test-results/

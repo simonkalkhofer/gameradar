@@ -1,0 +1,111 @@
+# GameRadar - production-like stack: web (nginx), api, db (PostgreSQL + PostGIS), tiles.
+#
+#   cp .env.example .env      # set the placeholder values first
+#   docker compose up -d --build
+#   -> http://localhost:8080   (port via WEB_PORT)
+#
+# Only "web" publishes a port. db and api are reachable only inside the networks.
+
+name: gameradar
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    image: ${WEB_IMAGE:-gameradar-web:local}
+    restart: unless-stopped
+    init: true
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+      tiles:
+        condition: service_healthy
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    image: ${API_IMAGE:-gameradar-api:local}
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      API_PORT: '3000'
+      UPLOAD_DIR: /data/uploads
+      # Inside Compose the database host is "db" (not localhost).
+      # Special characters in the password must be URL-encoded.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - edge
+      - backend
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  db:
+    # Fixed major version (PostgreSQL 17 + PostGIS 3.5). A major upgrade needs a dump/restore.
+    image: postgis/postgis:17-3.5
+    restart: unless-stopped
+    init: true
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - backend
+
+  tiles:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    restart: unless-stopped
+    init: true
+    volumes:
+      - ./data/tiles:/data/tiles:ro
+      - ./docker/tiles/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:8080/healthz']
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - edge
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  # web <-> api <-> tiles
+  edge:
+  # api <-> db only; web has no access to the database
+  backend:
+
+volumes:
+  db_data:
+  uploads:
