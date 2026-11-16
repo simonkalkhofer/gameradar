@@ -1,0 +1,141 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3049587",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.30702846, 48.20118555]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3049587,
+        "ANL_NAME": "Ordeltpark",
+        "BEZIRK": 14,
+        "SPIELPLATZ_DETAIL": "Basketball, Fitness, Fußball, Karussell, Klettern, Malen, Reck, Rutschen, Sandspiel, Schaukeln, Wippen",
+        "TYP_DETAIL": "Ballspielkäfig, Generationenspielplatz, Spielplatz, sonstiger Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3049589",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.47590121, 48.15905008]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3049589,
+        "ANL_NAME": "PA Münnichplatz",
+        "BEZIRK": 11,
+        "SPIELPLATZ_DETAIL": "Fußball, Klettern, Rutschen, Sandspiel, Schaukeln, Wippen",
+        "TYP_DETAIL": "Ballspielplatz, Kleinkinderspielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3049829",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.32389145, 48.16081593]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3049829,
+        "ANL_NAME": "PA An den Eisteichen",
+        "BEZIRK": 12,
+        "SPIELPLATZ_DETAIL": "Basektball, Fußball, Klettern, Rutschen, Sandspiel, Schaukeln, Skaten, Slackline, Wippen",
+        "TYP_DETAIL": "Ballspielkäfig, Kleinkinderspielplatz, Skaterpark, sonstiger Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3049534",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.34582982, 48.22365897]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3049534,
+        "ANL_NAME": "Vilma-Degischer-Park",
+        "BEZIRK": 18,
+        "SPIELPLATZ_DETAIL": "Klettern, Rutschen, Schach, Schaukeln",
+        "TYP_DETAIL": "Generationenspielplatz, Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3049989",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.36068874, 48.27129535]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3049989,
+        "ANL_NAME": "Rechter Donaudamm Spielplatz 8",
+        "BEZIRK": 19,
+        "SPIELPLATZ_DETAIL": "Tischtennis",
+        "TYP_DETAIL": "Ballspielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3050275",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.41677979, 48.29486923]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3050275,
+        "ANL_NAME": "Heisspark",
+        "BEZIRK": 21,
+        "SPIELPLATZ_DETAIL": "Basketball, Fitness, Fußball, Klettern, Rutschen, Sandspiel, Schaukeln, Vollyball, Wasserspiel, Wippen",
+        "TYP_DETAIL": "Ballspielplatz, Generationenspielplatz, Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3050026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.40520435, 48.14741003]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3050026,
+        "ANL_NAME": "Kurpark Oberlaa",
+        "BEZIRK": 10,
+        "SPIELPLATZ_DETAIL": "Spietisch, Tischfußball, Tischtennis",
+        "TYP_DETAIL": "Ballspielplatz, sonstiger Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPIELPLATZPUNKTOGD.3050140",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.33369215, 48.18657906]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 3050140,
+        "ANL_NAME": "Ignaz-Kuranda-Park",
+        "BEZIRK": 15,
+        "SPIELPLATZ_DETAIL": "Balancieren, Klettern, Rutschen, Sand-Matsch, Sandspiel, Schaukeln, Wasserspiel, Wippen",
+        "TYP_DETAIL": "Kleinkinderspielplatz, Spielplatz",
+        "SE_ANNO_CAD_DATA": null
+      }
+    }
+  ]
+}

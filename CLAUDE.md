@@ -2,11 +2,11 @@
 
 Sprache: Deutsch (Oberfläche, Doku). Code, Kommentare, Bezeichner: Englisch.
 
-**Verbindliche Entscheidungen: `docs/PLAN.md`** (Entscheidungen E1–E15, Architektur, freigegebene Pakete, Phasen). Diese Datei nicht ändern, wenn nicht ausdrücklich beauftragt. Anforderungen: `docs/srs/SRS_GameRadar_v0.04.txt`.
+**Verbindliche Entscheidungen: `docs/PLAN.md`** (Entscheidungen E1–E16, Architektur, freigegebene Pakete, Phasen). Diese Datei nicht ändern, wenn nicht ausdrücklich beauftragt. Anforderungen: `docs/srs/SRS_GameRadar_v0.04.txt`.
 
 ## Kurzbeschreibung
 
-Web-App (PWA): Spielorte in Wien finden und sich zum Spielen verabreden. Stand: nur Gerüst, keine Fachfunktionen.
+Web-App (PWA): Spielorte in Wien finden und sich zum Spielen verabreden. Stand: Frontend-Rahmen (Navigation, Designsystem), Onboarding, Karte mit Filtern und Detailseite gegen eine Entwicklungs-Fixture und die Ranking-Logik im Shared-Paket; das Backend hat bisher nur den Health-Endpoint und das Import-Skript für die fixen Spielorte (ohne Datenbank).
 
 ## Stack
 
@@ -27,8 +27,9 @@ e2e             End-to-End-Tests (Platzhalter)
 scripts         Hilfsskripte (exFAT-Installationshilfe)
 docker          Dockerfiles (api, web), nginx-Konfigurationen (web, tiles), db/init (SQL)
 data/tiles      PMTiles-Datei für den Kachelserver (nicht versioniert)
+data/import     Ergebnisse des Spielort-Imports (nicht versioniert, siehe Abschnitt „Import der Spielorte“)
 .github         Workflows: ci.yml (Prüfungen + Image-Build), deploy.yml (manuell, GHCR + SSH)
-docs            PLAN.md, srs/
+docs            PLAN.md, datenquellen.md, srs/
 .claude         launch.json (Dev-Server web, api)
 ```
 
@@ -101,6 +102,16 @@ Design-Tokens und Theme:
 - **Entwicklungs-Fixture**: `VITE_USE_FIXTURES=true` (nur in Entwicklungsbuilds, steht in `.env.development`) liefert Sportarten und Testorte aus `src/dev/fixtures/` (dynamischer Import, nicht im Produktions-Bundle). Mit Backend: Variable auf `false` setzen bzw. entfernen, mehr ist im Frontend nicht nötig.
 - **Standort** nur im Speicher (`LocationContext`), erst nach Erklär-Dialog; nie in `localStorage` oder URL. Filter (außer Entfernung) stehen in der URL (`sport`, `bezirk`, `q`, `zeit`, `ansicht`).
 - MapLibre ist ein eigener, lazy geladener Chunk (`MapView.tsx`); Tests ersetzen `MapView` durch einen Stellvertreter (WebGL fehlt in jsdom). Der Maplibre-Worker kommt über `setWorkerUrl(...?url)` (sonst bricht er mit Vite-Dep-Optimierung).
+
+## Import der Spielorte (`apps/api/src/import`)
+
+Datenbankunabhängiger Import der fixen Spielorte aus OGD Wien (WFS, CC BY 4.0) und OpenStreetMap (Overpass, ODbL). Quellen, Layer, Regeln, Lücken und offene Punkte für den DB-Import: `docs/datenquellen.md`.
+
+- Start (im Projektordner): `npm run import:venues:fetch`; `-- --offline` nutzt vorhandene Rohdaten aus `data/import/raw/`, `-- --max-distance <m>` ändert den Dubletten-Abstand (Standard 30 m). Der Befehl baut vorher `@gameradar/shared` und die API und startet `apps/api/dist/import/cli.js`.
+- Ergebnis in `data/import/` (nicht versioniert): `venues.normalized.json`, `report.md`, `districts.geojson`, `vienna-boundary.geojson`, `raw/`. Das Laden nach PostGIS ist ein eigener Task.
+- Aufbau: reine Funktionen (`geo`, `sports`, `naming`, `ogd`, `osm`, `districts`, `dedupe`, `pipeline`, `report`) getrennt von Netzwerk (`fetch`, `raw-store`) und Dateiausgabe (`output`, `cli`). Tests `*.spec.ts` mit kleinen echten Ausschnitten in `__fixtures__/` (Lizenzhinweis in deren `README.md`).
+- Regeln: Abrufe nur mit generischem `User-Agent`, je Quelle ein Abruf, ein Wiederholungsversuch, Abbruch bei Antworten über 10 MB (nicht umgehen). Nur Pakete aus der freigegebenen Liste (kein turf/proj4/osmtogeojson). Rohdaten und Ausgabe nie versionieren.
+- Namensnennung bei Anzeige der Daten: „Datenquelle: Stadt Wien – data.wien.gv.at“ und „© OpenStreetMap-Mitwirkende“.
 
 ## graphify
 

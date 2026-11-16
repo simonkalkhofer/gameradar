@@ -1,0 +1,157 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16353",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.4448129, 48.2712144]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16353,
+        "KATEGORIE_TXT": "Öffentlich indoor",
+        "ADRESSE": "21., Pastorstraße 29",
+        "FLAECHE": 2163,
+        "SPORTSTAETTEN_ART": "Sporthalle (Badminton, Basketball, Handball, Volleyball, Budosportarten, Gewichtheben, Geräteturnen)",
+        "WEBLINK1": "https://www.wien.gv.at/freizeit/sportamt/sportstaetten/hallen/grossfeld.html",
+        "KATEGORIE_NUM": 2,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16354",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.42238915, 48.27585555]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16354,
+        "KATEGORIE_TXT": "Öffentlich outdoor",
+        "ADRESSE": "21., Ruthnergasse, Parkanlage Pfendlergasse 89 ggü",
+        "FLAECHE": 995,
+        "SPORTSTAETTEN_ART": "polysportiver Rasenplatz,<br />Fitnessgeräte",
+        "WEBLINK1": "https://www.wien.gv.at/umwelt/parks/anlagen/index.html",
+        "KATEGORIE_NUM": 3,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16372",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.38395287, 48.26981048]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16372,
+        "KATEGORIE_TXT": "Öffentlich outdoor",
+        "ADRESSE": "21., Überfuhrstraße 61 ggü",
+        "FLAECHE": 3620,
+        "SPORTSTAETTEN_ART": "polysportiver Rasenplatz,<br />polysportiver Hartplatz,<br />Beachvolleyballanlage,<br />Skateranlage,<br />Fitnessgeräte",
+        "WEBLINK1": "https://www.wien.gv.at/umwelt/parks/anlagen/index.html",
+        "KATEGORIE_NUM": 3,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16381",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.49115784, 48.22592481]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16381,
+        "KATEGORIE_TXT": "Öffentlich outdoor",
+        "ADRESSE": "22., An den alten Schanzen 80",
+        "FLAECHE": 1015,
+        "SPORTSTAETTEN_ART": "polysportiver Rasenplatz,<br />polysportiver Hartplatz,<br />Tischtennis",
+        "WEBLINK1": "https://www.wien.gv.at/umwelt/parks/anlagen/index.html",
+        "KATEGORIE_NUM": 3,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.11160",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.40572866, 48.19121241]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 11160,
+        "KATEGORIE_TXT": "Vereinssport outdoor",
+        "ADRESSE": "3., Baumgasse 58a",
+        "FLAECHE": 9180,
+        "SPORTSTAETTEN_ART": "polysportiver Rasenplatz,<br />Tennisanlage (6 Plätze),<br />polysportiver Hartplatz",
+        "WEBLINK1": "http://watlandstrasse.at/",
+        "KATEGORIE_NUM": 7,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16836",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.26814791, 48.18807743]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16836,
+        "KATEGORIE_TXT": "Schulsport outdoor",
+        "ADRESSE": "13., Hietzinger Hauptstraße 166",
+        "FLAECHE": 56,
+        "SPORTSTAETTEN_ART": "Hartplatz 56 m²",
+        "WEBLINK1": "https://www.wien.gv.at/bildung/schulen/",
+        "KATEGORIE_NUM": 5,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.16837",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.26816134, 48.18808643]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 16837,
+        "KATEGORIE_TXT": "Turnsaal",
+        "ADRESSE": "13., Hietzinger Hauptstraße 166",
+        "FLAECHE": 157,
+        "SPORTSTAETTEN_ART": "Turnsaal 157 m²",
+        "WEBLINK1": "https://www.wien.gv.at/amtshelfer/freizeit-sport/sportamt/anlagen/turnsaal.html",
+        "KATEGORIE_NUM": 6,
+        "SE_ANNO_CAD_DATA": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SPORTSTAETTENOGD.17334",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [16.37528127, 48.22803845]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 17334,
+        "KATEGORIE_TXT": "Öffentlich outdoor",
+        "ADRESSE": "2., Augarten",
+        "FLAECHE": 2160,
+        "SPORTSTAETTEN_ART": "Familienbad",
+        "WEBLINK1": "https://www.wien.gv.at/freizeit/baeder/",
+        "KATEGORIE_NUM": 3,
+        "SE_ANNO_CAD_DATA": null
+      }
+    }
+  ]
+}

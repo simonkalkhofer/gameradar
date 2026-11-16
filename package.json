@@ -15,6 +15,7 @@
   "scripts": {
     "install:exfat": "node scripts/install-exfat.mjs",
     "build:shared": "npm run build -w @gameradar/shared",
+    "import:venues:fetch": "npm run build:shared && npm run import:venues:fetch -w @gameradar/api --",
     "dev": "npm run build:shared && npm run dev --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "lint": "eslint . && npm run lint --workspaces --if-present",

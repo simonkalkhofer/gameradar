@@ -1,0 +1,240 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-16T21:41:49Z",
+    "timestamp_areas_base": "2026-11-16T14:53:19Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 631489469,
+      "lat": 48.2159355,
+      "lon": 16.3597935,
+      "tags": {
+        "check_date": "2025-11-14",
+        "leisure": "pitch",
+        "sport": "table_tennis"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9321679171,
+      "lat": 48.2712991,
+      "lon": 16.3606866,
+      "tags": {
+        "abandoned": "yes",
+        "description": "Netz fehlt",
+        "leisure": "pitch",
+        "sport": "table_tennis"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10217342334,
+      "lat": 48.1804054,
+      "lon": 16.3656497,
+      "tags": {
+        "access": "yes",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "beachvolleyball",
+        "surface": "sand"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11331414223,
+      "lat": 48.1585178,
+      "lon": 16.2960276,
+      "tags": {
+        "access": "permissive",
+        "leisure": "pitch",
+        "sport": "table_soccer"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11333221638,
+      "lat": 48.237164,
+      "lon": 16.4492148,
+      "tags": {
+        "leisure": "pitch",
+        "sport": "chess"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12039058269,
+      "lat": 48.215263,
+      "lon": 16.3128358,
+      "tags": {
+        "access": "yes",
+        "covered": "no",
+        "fee": "no",
+        "indoor": "no",
+        "leisure": "pitch",
+        "name": "Tischtennisplatte",
+        "opening_hours": "24/7",
+        "sport": "table_tennis"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12271149548,
+      "lat": 48.2646275,
+      "lon": 16.3982967,
+      "tags": {
+        "addr:city": "Wien",
+        "addr:housenumber": "6",
+        "addr:postcode": "1210",
+        "addr:street": "Kuenburggasse",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "Basketballplatz",
+        "sport": "basketball"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12282797829,
+      "lat": 48.273393,
+      "lon": 16.4479402,
+      "tags": {
+        "access": "customers",
+        "leisure": "pitch",
+        "sport": "table_tennis"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12749840242,
+      "lat": 48.153246,
+      "lon": 16.3181494,
+      "tags": {
+        "access": "customers",
+        "fee": "yes",
+        "indoor": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "name": "SpinCity",
+        "opening_hours": "Mo-Su 07:00-24:00",
+        "sport": "table_tennis",
+        "website": "https://spincity.at"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23813303,
+      "center": {
+        "lat": 48.2142338,
+        "lon": 16.3048175
+      },
+      "tags": {
+        "access": "yes",
+        "barrier": "fence",
+        "layer": "1",
+        "leisure": "pitch",
+        "lit": "no",
+        "sport": "soccer;basketball",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 27210453,
+      "center": {
+        "lat": 48.1602479,
+        "lon": 16.3678486
+      },
+      "tags": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "1",
+        "addr:postcode": "1100",
+        "addr:street": "Heuberggstättenstraße",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "ground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 27211972,
+      "center": {
+        "lat": 48.1642706,
+        "lon": 16.3878163
+      },
+      "tags": {
+        "access": "permit",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "type": "way",
+      "id": 29072354,
+      "center": {
+        "lat": 48.1880022,
+        "lon": 16.3560563
+      },
+      "tags": {
+        "building": "yes",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer;handball",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "type": "way",
+      "id": 105308801,
+      "center": {
+        "lat": 48.2357266,
+        "lon": 16.3677869
+      },
+      "tags": {
+        "access": "private",
+        "leisure": "pitch",
+        "lit": "no",
+        "source": "Bing",
+        "sport": "basketball",
+        "surface": "tartan"
+      }
+    },
+    {
+      "type": "way",
+      "id": 933998413,
+      "center": {
+        "lat": 48.2403345,
+        "lon": 16.4894215
+      },
+      "tags": {
+        "access": "permissive",
+        "hoops": "6",
+        "leisure": "pitch",
+        "lit": "yes",
+        "opening_hours": "Mo-Fr 18:00-21:00; Sa-Su,PH 08:00-21:00",
+        "sport": "soccer;basketball",
+        "surface": "tartan"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 2742816,
+      "center": {
+        "lat": 48.1992961,
+        "lon": 16.3705756
+      },
+      "tags": {
+        "leisure": "pitch",
+        "sport": "basketball",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}
