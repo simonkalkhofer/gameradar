@@ -8,7 +8,7 @@ Sprache: Deutsch (Oberfläche, Doku). Code, Kommentare, Bezeichner: Englisch.
 
 Web-App (PWA): Spielorte in Wien finden und sich zum Spielen verabreden. Stand: Frontend-Rahmen (Navigation, Designsystem), Onboarding, Karte mit Filtern und Detailseite gegen eine Entwicklungs-Fixture und die Ranking-Logik im Shared-Paket; das Backend hat bisher nur den Health-Endpoint und das Import-Skript für die fixen Spielorte (ohne Datenbank).
 
-GitHub: `https://github.com/simonkalkhofer/gameradar` (privat), Branch `main`. Git auf exFAT immer mit `git -c safe.directory=G:/Claude/Projekte/GameRadar ...`.
+GitHub: `https://github.com/simonkalkhofer/gameradar` (**öffentlich** seit 2026-12-02 – nichts Privates committen: keine Zugangsdaten, keine echten Personendaten), Branch `main`. Git auf exFAT immer mit `git -c safe.directory=G:/Claude/Projekte/GameRadar ...`.
 
 ## Stack
 
