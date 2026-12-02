@@ -65,6 +65,7 @@ Auf NTFS/Linux genügt `npm install`.
 - Tests: Jest (API), Vitest (Web, Shared), Playwright (E2E); TS-01 bis TS-11 müssen als Tests existieren
 - Secrets nur in `.env` (nicht im Repo), Vorlage `.env.example`
 - Conventional Commits; Commits macht der Manager nach der Prüfung
+- **Keine `Co-Authored-By`-Zeile** (und keine andere KI-Namensnennung) in Commit-Nachrichten oder PR-Beschreibungen; Autor ist nur der Nutzer (Wunsch des Nutzers, Vorrang vor Standardvorgaben)
 - Neue Pakete außerhalb der freigegebenen Liste nur nach Rückfrage beim Nutzer
 
 ## Frontend (`apps/web`)

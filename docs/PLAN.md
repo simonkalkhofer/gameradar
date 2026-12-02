@@ -54,11 +54,11 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 
 | Nr. | Task | Modell | Status |
 |---|---|---|---|
-| 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | erledigt (d887441) |
+| 0.1 | Monorepo-Gerüst, Linter, Git, `.env.example`, Projekt-CLAUDE.md | sonnet | erledigt (81b33f3) |
 | 0.2 | Probe native Module und Playwright unter Smart App Control | haiku | erledigt (alles läuft) |
 | 0.3 | Docker Compose, Dockerfiles, GitHub-Actions-CI | sonnet | geschrieben und statisch geprüft; Test mit Docker OFFEN (Prüfliste unten) |
 | 0.4 | Eintrag in `G:\Claude\CLAUDE.md`, erster graphify-Graph | haiku | erledigt |
-| 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | erledigt (41c33c6) |
+| 1.1 | Gemeinsame Typen und Prüfregeln | sonnet | erledigt (0472c1e) |
 | 1.2 | Reine Ranking-Logik (Level, ELO), TS-09, TS-09a | opus + Review opus | erledigt |
 | 1.3 | Schema, Migrationen, Seed | sonnet | offen (braucht Docker) |
 | 1.4a | Import OGD Wien / OSM ohne DB: Abruf, Normalisierung, Bezirkszuordnung, Dubletten, Bericht | sonnet | erledigt |
@@ -99,7 +99,7 @@ Werkzeuge: TypeScript, ESLint, Prettier, Playwright.
 
 | Task | Modell | Ergebnis der Prüfung |
 |---|---|---|
-| 0.1 | sonnet | Lint, Typecheck, Build, Tests (3 Suiten) vom Manager selbst ausgeführt: grün. Commit d887441. |
+| 0.1 | sonnet | Lint, Typecheck, Build, Tests (3 Suiten) vom Manager selbst ausgeführt: grün. Commit 81b33f3. |
 | 0.2 | haiku | Manager hat alle vier Probeskripte selbst erneut ausgeführt: argon2, sharp, bcryptjs, Playwright mit Edge laufen. Entscheidung: Argon2, sharp, Edge-Kanal. |
 | 0.4 | haiku (2 Agents) | Eintrag in `G:\Claude\CLAUDE.md` per Grep geprüft. Graph: 353 Knoten, 417 Kanten, Testabfrage vom Manager ausgeführt. |
 | 1.1 | sonnet | Manager: Lint, Typecheck, Build, Format, 105 Tests grün, 100 % Zeilen; drei Schemas gelesen. |
